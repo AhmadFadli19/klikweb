@@ -11,7 +11,7 @@
 <section id="portfolio" class="relative py-20 bg-white overflow-hidden">
     <!-- Star Accent Background -->
     <div class="absolute bottom-[5%] right-[-5%] w-80 lg:w-[450px] opacity-15 pointer-events-none">
-        <img src="{{ asset('images/compro/Union (3).png') }}" alt="" class="w-full h-auto">
+        <img src="{{ asset('images/compro/Union (3).webp') }}" alt="" width="450" height="450" decoding="async" loading="lazy" class="w-full h-auto">
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
@@ -40,7 +40,7 @@
                     </div>
 
                     <div class="overflow-hidden aspect-[4/3] bg-slate-50 flex items-center justify-center p-2 relative">
-                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500">
+                        <img src="{{ $item->image_url }}" alt="{{ $item->title }}" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500">
                     </div>
 
                     <div class="p-5 border-t border-[#E2E8F0]/50">

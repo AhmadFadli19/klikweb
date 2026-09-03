@@ -50,8 +50,8 @@ class DatabaseSeeder extends Seeder
 <div class="bg-blue-50 p-5 border-l-4 border-[#2563EB] rounded-r-2xl my-6 text-[#0F172A]">
     📌 <strong>Hasil Pertumbuhan Klien:</strong> Setelah menggunakan website baru ini, konversi penjualan online PT Toko Maju Jaya meningkat sebesar 45% dalam 2 bulan pertama.
 </div>',
-                'image' => 'images/compro/porto1.png',
-                'gallery' => ['images/compro/porto1.png', 'images/compro/porto2.png', 'images/compro/porto3.png'],
+                'image' => 'images/compro/porto1.webp',
+                'gallery' => ['images/compro/porto1.webp', 'images/compro/porto2.webp', 'images/compro/porto3.webp'],
                 'url' => 'https://klikweb.id',
                 'technologies' => 'Laravel 12, Tailwind CSS, Alpine.js, MySQL',
                 'is_featured' => true,
@@ -75,8 +75,8 @@ class DatabaseSeeder extends Seeder
 <div class="bg-emerald-50 p-5 border-l-4 border-emerald-500 rounded-r-2xl my-6 text-[#0F172A]">
     📌 <strong>Fitur Keamanan Tinggi:</strong> Proteksi formulir prospek dengan enkripsi data dan validasi ketat anti-spam.
 </div>',
-                'image' => 'images/compro/porto2.png',
-                'gallery' => ['images/compro/porto2.png', 'images/compro/porto3.png', 'images/compro/porto1.png'],
+                'image' => 'images/compro/porto2.webp',
+                'gallery' => ['images/compro/porto2.webp', 'images/compro/porto3.webp', 'images/compro/porto1.webp'],
                 'url' => 'https://klikweb.id',
                 'technologies' => 'Laravel, Blade, Tailwind CSS',
                 'is_featured' => true,
@@ -95,8 +95,8 @@ class DatabaseSeeder extends Seeder
     <li><strong>Tabel Perbandingan Harga Interaktif:</strong> Membantu pengunjung memilih paket langganan yang sesuai.</li>
     <li><strong>Mikro-Animasi Smooth:</strong> Pengalaman interaksi premium tanpa memberatkan kecepatan website.</li>
 </ul>',
-                'image' => 'images/compro/porto3.png',
-                'gallery' => ['images/compro/porto3.png', 'images/compro/porto1.png', 'images/compro/porto2.png'],
+                'image' => 'images/compro/porto3.webp',
+                'gallery' => ['images/compro/porto3.webp', 'images/compro/porto1.webp', 'images/compro/porto2.webp'],
                 'url' => 'https://klikweb.id',
                 'technologies' => 'Laravel 12, Tailwind CSS, Vite',
                 'is_featured' => true,

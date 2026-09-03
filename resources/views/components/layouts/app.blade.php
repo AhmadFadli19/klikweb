@@ -1,7 +1,7 @@
 @props([
     'title' => 'KlikWeb - Jasa Pembuatan Website Profesional & Terpercaya Indonesia',
     'metaDescription' => 'KlikWeb (KlikWeb Dev) membantu bisnis, perusahaan, dan UMKM memiliki website profesional berkinerja tinggi, responsif, cepat (90%+), dan siap meningkatkan kredibilitas di Google Search Console.',
-    'ogImage' => asset('images/logo/logo-klikweb.png'),
+    'ogImage' => asset('images/logo/logo-klikweb.webp'),
     'ogType' => 'website',
 ])
 
@@ -12,10 +12,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
 
-    <!-- Official KlikWeb Favicon & Touch Icon -->
-    <link rel="icon" type="image/png" href="{{ asset('images/logo/logo-klikweb.png') }}">
-    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo/logo-klikweb.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo/logo-klikweb.png') }}">
+    <!-- Official KlikWeb Favicon & Touch Icon (.webp High Performance) -->
+    <link rel="icon" type="image/webp" href="{{ asset('images/logo/logo-klikweb.webp') }}">
+    <link rel="shortcut icon" type="image/webp" href="{{ asset('images/logo/logo-klikweb.webp') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo/logo-klikweb.webp') }}">
 
     <!-- High SEO Meta Tags for Google Console & Top Ranking -->
     <meta name="description" content="{{ $metaDescription }}">
@@ -39,14 +39,13 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
 
-    <!-- Preload Critical Hero LCP Assets (Reduces FCP/LCP for 90%+ PageSpeed) -->
-    <link rel="preload" as="image" href="{{ asset('images/compro/logo.png') }}" fetchpriority="high">
-    <link rel="preload" as="image" href="{{ asset('images/compro/home2.png') }}" fetchpriority="high">
+    <!-- Preload Critical Hero LCP WebP Assets (Ultra Fast FCP/LCP for 90%+ PageSpeed) -->
+    <link rel="preload" as="image" href="{{ asset('images/compro/logo.webp') }}" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/compro/home2.webp') }}" type="image/webp" fetchpriority="high">
 
-    <!-- Preconnect & Asynchronous Non-Blocking Google Fonts -->
+    <!-- Preconnect & Non-Blocking Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -60,7 +59,7 @@
       "name": "KlikWeb",
       "alternateName": "KlikWeb Dev",
       "url": "https://klikweb.blog",
-      "logo": "{{ asset('images/logo/logo-klikweb.png') }}",
+      "logo": "{{ asset('images/logo/logo-klikweb.webp') }}",
       "contactPoint": {
         "@@type": "ContactPoint",
         "email": "klikweb26@gmail.com",
@@ -125,8 +124,8 @@
     }
     </script>
 
-    <!-- Vite Compiled Assets -->
-    @vite(['resources/css/app.css'])
+    <!-- Vite Compiled CSS & Local Alpine.js Bundle (0 External Blocking JS) -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     {{ $head ?? '' }}
 </head>
@@ -137,8 +136,5 @@
     </main>
     <x-footer />
     <x-chatbot />
-
-    <!-- Defer Non-Critical JavaScript to End of Body for 0 Blocking Time -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>

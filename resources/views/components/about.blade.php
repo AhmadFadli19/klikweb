@@ -1,7 +1,7 @@
 <section id="about" class="relative py-20 bg-[#EFF6FF] overflow-hidden">
     <!-- Star Accent Background -->
     <div class="absolute top-[10%] left-[-5%] w-64 lg:w-96 opacity-10 pointer-events-none">
-        <img src="{{ asset('images/compro/Union (3).png') }}" alt="" class="w-full h-auto">
+        <img src="{{ asset('images/compro/Union (3).webp') }}" alt="" width="384" height="384" decoding="async" loading="lazy" class="w-full h-auto">
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">

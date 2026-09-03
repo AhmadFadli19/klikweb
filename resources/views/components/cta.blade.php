@@ -1,7 +1,7 @@
 <section class="relative py-20 bg-[#2563EB] text-white overflow-hidden">
     <!-- Star Glow Backdrop from logo_compro zip -->
     <div class="absolute top-[50%] right-[-10%] -translate-y-1/2 w-[500px] lg:w-[650px] opacity-30 pointer-events-none">
-        <img src="{{ asset('images/compro/Union (6).png') }}" alt="" class="w-full h-auto">
+        <img src="{{ asset('images/compro/Union (6).webp') }}" alt="" width="650" height="650" decoding="async" loading="lazy" class="w-full h-auto">
     </div>
 
     <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 lg:px-10 text-center">
