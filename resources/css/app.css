@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Offset anchor targets so the fixed navbar does not overlap section headings */
+section[id],
+[id="home"],
+[id="about"],
+[id="services"],
+[id="portfolio"],
+[id="contact"] {
+    scroll-margin-top: 90px;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-primary: #2563EB;
+    --color-primary-hover: #1D4ED8;
+    --color-dark: #0F172A;
+    --color-secondary-text: #475569;
+    --color-light-blue: #BFDBFE;
+    --color-background: #EFF6FF;
+    --color-border: #E2E8F0;
+}
+
+/* Rich Content HTML Styling for Project Descriptions */
+.rich-content h1 {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+@media (min-width: 640px) {
+    .rich-content h1 {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+    }
+}
+
+.rich-content h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+@media (min-width: 640px) {
+    .rich-content h2 {
+        font-size: 1.75rem;
+        line-height: 2.25rem;
+    }
+}
+
+.rich-content h3 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: #2563EB;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.rich-content h4 {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    color: #0F172A;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.rich-content p {
+    color: #475569;
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 1rem;
+}
+
+.rich-content ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    color: #475569;
+}
+.rich-content ul li {
+    margin-bottom: 0.375rem;
+}
+
+.rich-content ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1rem;
+    color: #475569;
+}
+.rich-content ol li {
+    margin-bottom: 0.375rem;
+}
+
+.rich-content blockquote {
+    border-left-width: 4px;
+    border-color: #2563EB;
+    background-color: #EFF6FF;
+    padding: 1rem 1.25rem;
+    border-top-right-radius: 0.75rem;
+    border-bottom-right-radius: 0.75rem;
+    font-style: italic;
+    color: #0F172A;
+    margin-top: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.rich-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    border: 1px solid #E2E8F0;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.rich-content strong {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+.rich-content mark {
+    background-color: #BFDBFE;
+    color: #0F172A;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+}
