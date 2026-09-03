@@ -6,6 +6,7 @@
         <div class="hidden md:flex items-center gap-6 lg:gap-8">
             <a href="{{ route('home') }}#home" class="text-[#0F172A] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Home</a>
             <a href="{{ route('home') }}#about" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">About</a>
+            <a href="{{ route('home') }}#team" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Tim Dev</a>
             <a href="{{ route('home') }}#services" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Services</a>
             <a href="{{ route('home') }}#portfolio" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Portofolio</a>
             <a href="{{ route('home') }}#contact" class="ml-2 inline-flex items-center justify-center px-5 py-2.5 bg-[#2563EB] text-white text-sm font-semibold rounded-xl shadow-md hover:bg-[#1D4ED8] transition-all duration-300">Konsultasi Gratis</a>

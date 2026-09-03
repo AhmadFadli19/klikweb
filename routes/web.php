@@ -5,8 +5,10 @@ use App\Http\Controllers\Admin\AiKnowledgeController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\SiteSettingController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\PortfolioFrontendController;
+use App\Http\Controllers\TeamFrontendController;
 use App\Models\Portfolio;
 use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Route;
@@ -29,8 +31,9 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/portfolio/{slug}', [PortfolioFrontendController::class, 'show'])->name('portfolio.show');
+Route::get('/team/{slug}', [TeamFrontendController::class, 'show'])->name('team.show');
 
-// AI Chatbot API Endpoints (Support with and without trailing slash)
+// AI Chatbot API Endpoints
 Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
 Route::post('/api/chat/', [ChatbotController::class, 'reply']);
 
@@ -41,6 +44,7 @@ Route::post('/api/chat/', [ChatbotController::class, 'reply']);
 */
 Route::get('/sitemap.xml', function () {
     $portfolios = Portfolio::orderBy('updated_at', 'desc')->get();
+    $teams = \App\Models\TeamMember::where('is_active', true)->get();
     $baseUrl = config('app.url', 'https://klikweb.blog');
 
     $xml = '<?xml version="1.0" encoding="UTF-8"?>';
@@ -49,6 +53,7 @@ Route::get('/sitemap.xml', function () {
     // Main Homepage Sitelinks
     $xml .= '<url><loc>' . $baseUrl . '</loc><changefreq>daily</changefreq><priority>1.0</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#about</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/#team</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#portfolio</loc><changefreq>daily</changefreq><priority>0.9</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#services</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
@@ -61,6 +66,16 @@ Route::get('/sitemap.xml', function () {
         $xml .= '<lastmod>' . $p->updated_at->format('Y-m-d') . '</lastmod>';
         $xml .= '<changefreq>weekly</changefreq>';
         $xml .= '<priority>0.85</priority>';
+        $xml .= '</url>';
+    }
+
+    // Team Member Sub-pages
+    foreach ($teams as $t) {
+        $xml .= '<url>';
+        $xml .= '<loc>' . $baseUrl . '/team/' . e($t->slug) . '</loc>';
+        $xml .= '<lastmod>' . $t->updated_at->format('Y-m-d') . '</lastmod>';
+        $xml .= '<changefreq>weekly</changefreq>';
+        $xml .= '<priority>0.8</priority>';
         $xml .= '</url>';
     }
 
@@ -99,7 +114,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Portfolio CRUD
         Route::resource('portfolios', PortfolioController::class);
 
-        // AI Knowledge Base CMS & Excel Import (Hyphenated and Underscore URL Aliases)
+        // Team Members CRUD
+        Route::resource('teams', TeamMemberController::class);
+
+        // AI Knowledge Base CMS & Excel Import
         Route::get('/ai-knowledge', [AiKnowledgeController::class, 'index'])->name('ai-knowledge.index');
         Route::get('/ai-knowledge/create', [AiKnowledgeController::class, 'create'])->name('ai-knowledge.create');
         Route::post('/ai-knowledge', [AiKnowledgeController::class, 'store'])->name('ai-knowledge.store');
@@ -109,15 +127,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'update'])->name('ai-knowledge.update');
         Route::delete('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'destroy'])->name('ai-knowledge.destroy');
 
-        // Aliases for ai_knowledge (Underscore version fallback)
+        // Aliases for ai_knowledge
         Route::get('/ai_knowledge', [AiKnowledgeController::class, 'index']);
         Route::get('/ai_knowledge/create', [AiKnowledgeController::class, 'create']);
         Route::post('/ai_knowledge', [AiKnowledgeController::class, 'store']);
-        Route::get('/ai_knowledge/import', [AiKnowledgeController::class, 'importForm']);
-        Route::post('/ai_knowledge/import', [AiKnowledgeController::class, 'import']);
-        Route::get('/ai_knowledge/{aiKnowledge}/edit', [AiKnowledgeController::class, 'edit']);
-        Route::put('/ai_knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'update']);
-        Route::delete('/ai_knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'destroy']);
 
         // Site Settings CMS
         Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');

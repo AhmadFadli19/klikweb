@@ -1,6 +1,7 @@
 <x-layouts.app>
     <x-hero :settings="$settings ?? null" />
     <x-about />
+    <x-team />
     <x-portfolio :portfolios="$portfolios ?? null" />
     <x-services />
     <x-industry-solutions />
