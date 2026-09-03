@@ -21,7 +21,7 @@
             this.scrollToBottom();
 
             try {
-                const response = await fetch('{{ route('api.chat') }}', {
+                const response = await fetch('{{ url('/api/chat') }}', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
