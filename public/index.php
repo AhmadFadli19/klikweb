@@ -5,6 +5,13 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Auto-create .env from .env.example if missing on Hostinger server
+$envPath = __DIR__.'/../.env';
+$envExamplePath = __DIR__.'/../.env.example';
+if (!file_exists($envPath) && file_exists($envExamplePath)) {
+    @copy($envExamplePath, $envPath);
+}
+
 // Auto-invalidate ONLY stale route cache files (NEVER touch config.php or database credentials)
 $bootstrapCacheDir = __DIR__.'/../bootstrap/cache/';
 $webRoutes = __DIR__.'/../routes/web.php';
