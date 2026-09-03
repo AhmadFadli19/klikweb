@@ -30,8 +30,9 @@ Route::get('/', function () {
 
 Route::get('/portfolio/{slug}', [PortfolioFrontendController::class, 'show'])->name('portfolio.show');
 
-// AI Chatbot API Endpoint
+// AI Chatbot API Endpoints (Support with and without trailing slash)
 Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
+Route::post('/api/chat/', [ChatbotController::class, 'reply']);
 
 /*
 |--------------------------------------------------------------------------
@@ -98,7 +99,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Portfolio CRUD
         Route::resource('portfolios', PortfolioController::class);
 
-        // AI Knowledge Base CMS & Excel Import (Explicit Route Names)
+        // AI Knowledge Base CMS & Excel Import (Hyphenated and Underscore URL Aliases)
         Route::get('/ai-knowledge', [AiKnowledgeController::class, 'index'])->name('ai-knowledge.index');
         Route::get('/ai-knowledge/create', [AiKnowledgeController::class, 'create'])->name('ai-knowledge.create');
         Route::post('/ai-knowledge', [AiKnowledgeController::class, 'store'])->name('ai-knowledge.store');
@@ -107,6 +108,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/ai-knowledge/{aiKnowledge}/edit', [AiKnowledgeController::class, 'edit'])->name('ai-knowledge.edit');
         Route::put('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'update'])->name('ai-knowledge.update');
         Route::delete('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'destroy'])->name('ai-knowledge.destroy');
+
+        // Aliases for ai_knowledge (Underscore version fallback)
+        Route::get('/ai_knowledge', [AiKnowledgeController::class, 'index']);
+        Route::get('/ai_knowledge/create', [AiKnowledgeController::class, 'create']);
+        Route::post('/ai_knowledge', [AiKnowledgeController::class, 'store']);
+        Route::get('/ai_knowledge/import', [AiKnowledgeController::class, 'importForm']);
+        Route::post('/ai_knowledge/import', [AiKnowledgeController::class, 'import']);
+        Route::get('/ai_knowledge/{aiKnowledge}/edit', [AiKnowledgeController::class, 'edit']);
+        Route::put('/ai_knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'update']);
+        Route::delete('/ai_knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'destroy']);
 
         // Site Settings CMS
         Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');
