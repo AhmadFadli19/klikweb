@@ -38,7 +38,7 @@
                 Kelola Portofolio
             </a>
 
-            <a href="{{ route('admin.ai-knowledge.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('admin.ai-knowledge.*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+            <a href="{{ url('/admin/ai-knowledge') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->is('admin/ai-knowledge*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                 </svg>

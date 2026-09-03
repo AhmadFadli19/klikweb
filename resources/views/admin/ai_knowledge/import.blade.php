@@ -8,7 +8,7 @@
 
     <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold text-[#0F172A]">Import Data Excel / CSV</h2>
-        <a href="{{ route('admin.ai-knowledge.index') }}" class="text-sm font-semibold text-[#475569] hover:text-[#2563EB]">&larr; Kembali ke Daftar</a>
+        <a href="{{ url('/admin/ai-knowledge') }}" class="text-sm font-semibold text-[#475569] hover:text-[#2563EB]">&larr; Kembali ke Daftar</a>
     </div>
 
     <!-- Instructions Card -->
@@ -29,7 +29,7 @@
     </div>
 
     <!-- Upload Form -->
-    <form action="{{ route('admin.ai-knowledge.import') }}" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl border border-[#E2E8F0] shadow-sm space-y-6">
+    <form action="{{ url('/admin/ai-knowledge/import') }}" method="POST" enctype="multipart/form-data" class="bg-white p-8 rounded-2xl border border-[#E2E8F0] shadow-sm space-y-6">
         @csrf
 
         <div>
@@ -42,7 +42,7 @@
         </div>
 
         <div class="pt-4 border-t border-[#E2E8F0] flex justify-end gap-3">
-            <a href="{{ route('admin.ai-knowledge.index') }}" class="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-slate-50">Batal</a>
+            <a href="{{ url('/admin/ai-knowledge') }}" class="px-5 py-2.5 rounded-xl border border-[#E2E8F0] text-sm font-bold text-[#475569] hover:bg-slate-50">Batal</a>
             <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md inline-flex items-center gap-2">
                 <span>⚡ Upload & Import ke AI</span>
             </button>

@@ -24,11 +24,11 @@
             <p class="text-xs text-[#475569] mt-1">Data dan informasi di bawah ini dibaca otomatis oleh AI Gemini untuk menjawab pertanyaan calon klien di website.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
-            <a href="{{ route('admin.ai-knowledge.import-form') }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
+            <a href="{{ url('/admin/ai-knowledge/import') }}" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
                 <span>📊</span>
                 <span>Import Excel / CSV</span>
             </a>
-            <a href="{{ route('admin.ai-knowledge.create') }}" class="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
+            <a href="{{ url('/admin/ai-knowledge/create') }}" class="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
@@ -64,10 +64,10 @@
                                 @endif
                             </td>
                             <td class="py-4 px-6 text-right space-x-2">
-                                <a href="{{ route('admin.ai-knowledge.edit', $k->id) }}" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-all">
+                                <a href="{{ url('/admin/ai-knowledge/' . $k->id . '/edit') }}" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-lg border border-amber-200 transition-all">
                                     Edit
                                 </a>
-                                <form action="{{ route('admin.ai-knowledge.destroy', $k->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus pengetahuan AI ini?')">
+                                <form action="{{ url('/admin/ai-knowledge/' . $k->id) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus pengetahuan AI ini?')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg border border-rose-200 transition-all">

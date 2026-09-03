@@ -98,10 +98,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Portfolio CRUD
         Route::resource('portfolios', PortfolioController::class);
 
-        // AI Knowledge Base CMS & Excel Import
+        // AI Knowledge Base CMS & Excel Import (Explicit Route Names)
+        Route::get('/ai-knowledge', [AiKnowledgeController::class, 'index'])->name('ai-knowledge.index');
+        Route::get('/ai-knowledge/create', [AiKnowledgeController::class, 'create'])->name('ai-knowledge.create');
+        Route::post('/ai-knowledge', [AiKnowledgeController::class, 'store'])->name('ai-knowledge.store');
         Route::get('/ai-knowledge/import', [AiKnowledgeController::class, 'importForm'])->name('ai-knowledge.import-form');
         Route::post('/ai-knowledge/import', [AiKnowledgeController::class, 'import'])->name('ai-knowledge.import');
-        Route::resource('ai-knowledge', AiKnowledgeController::class);
+        Route::get('/ai-knowledge/{aiKnowledge}/edit', [AiKnowledgeController::class, 'edit'])->name('ai-knowledge.edit');
+        Route::put('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'update'])->name('ai-knowledge.update');
+        Route::delete('/ai-knowledge/{aiKnowledge}', [AiKnowledgeController::class, 'destroy'])->name('ai-knowledge.destroy');
 
         // Site Settings CMS
         Route::get('/settings', [SiteSettingController::class, 'index'])->name('settings.index');
