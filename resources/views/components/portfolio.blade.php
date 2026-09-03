@@ -8,14 +8,14 @@
     }
 @endphp
 
-<section id="portfolio" class="relative py-20 bg-white overflow-hidden">
+<section id="portfolio" class="relative pt-4 sm:pt-6 pb-12 sm:pb-16 bg-white overflow-hidden">
     <!-- Star Accent Background -->
     <div class="absolute bottom-[5%] right-[-5%] w-80 lg:w-[450px] opacity-15 pointer-events-none">
         <img src="{{ asset('images/compro/Union (3).webp') }}" alt="" width="450" height="450" decoding="async" loading="lazy" class="w-full h-auto">
     </div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-        <div class="text-center mb-14">
+        <div class="text-center mb-8 sm:mb-10">
             <span class="inline-block text-sm font-semibold tracking-wider uppercase text-[#2563EB] bg-[#EFF6FF] px-4 py-1.5 rounded-full border border-[#BFDBFE]">Portofolio</span>
             <h2 class="mt-4 text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#0F172A]">
                 Beberapa Hasil Pengembangan Website

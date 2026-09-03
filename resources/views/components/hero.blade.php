@@ -5,7 +5,7 @@
     $heroDescription = $settings['hero_description'] ?? null;
 @endphp
 
-<section id="home" class="relative min-h-auto lg:min-h-[720px] bg-[#EFF6FF] overflow-hidden pt-20 sm:pt-24 lg:pt-28 pb-12 lg:pb-16">
+<section id="home" class="relative min-h-auto bg-[#EFF6FF] overflow-hidden pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 lg:pb-10">
     <!-- Star Glow Accent from logo_compro zip -->
     <div class="absolute top-[10%] right-[-5%] w-[450px] sm:w-[550px] lg:w-[680px] pointer-events-none opacity-80 z-0">
         <img src="{{ asset('images/compro/Union (6).webp') }}" alt="" width="680" height="680" decoding="async" loading="lazy" class="w-full h-auto">

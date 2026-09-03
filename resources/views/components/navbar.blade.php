@@ -5,10 +5,9 @@
         </a>
         <div class="hidden md:flex items-center gap-6 lg:gap-8">
             <a href="{{ route('home') }}#home" class="text-[#0F172A] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Home</a>
-            <a href="{{ route('home') }}#about" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">About</a>
-            <a href="{{ route('home') }}#team" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Tim Dev</a>
-            <a href="{{ route('home') }}#services" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Services</a>
             <a href="{{ route('home') }}#portfolio" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Portofolio</a>
+            <a href="{{ route('home') }}#pricing" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">Harga</a>
+            <a href="{{ route('home') }}#faq" class="text-[#475569] font-semibold text-sm hover:text-[#2563EB] transition-colors duration-300">FAQ</a>
             <a href="{{ route('home') }}#contact" class="ml-2 inline-flex items-center justify-center px-5 py-2.5 bg-[#2563EB] text-white text-sm font-semibold rounded-xl shadow-md hover:bg-[#1D4ED8] transition-all duration-300">Konsultasi Gratis</a>
         </div>
         <button id="mobile-toggle" class="md:hidden p-2 rounded-lg hover:bg-[#EFF6FF] transition-colors duration-200" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -23,9 +22,9 @@
     <div id="mobile-menu" class="hidden md:hidden absolute top-full left-4 right-4 sm:left-6 sm:right-6 mt-2 bg-white border border-[#2563EB]/20 rounded-2xl shadow-xl overflow-hidden">
         <div class="px-6 py-5 space-y-1">
             <a href="{{ route('home') }}#home" class="mobile-link block py-3 text-[#0F172A] font-semibold text-sm border-b border-slate-100">Home</a>
-            <a href="{{ route('home') }}#about" class="mobile-link block py-3 text-[#475569] font-semibold text-sm border-b border-slate-100">About</a>
-            <a href="{{ route('home') }}#services" class="mobile-link block py-3 text-[#475569] font-semibold text-sm border-b border-slate-100">Services</a>
             <a href="{{ route('home') }}#portfolio" class="mobile-link block py-3 text-[#475569] font-semibold text-sm border-b border-slate-100">Portofolio</a>
+            <a href="{{ route('home') }}#pricing" class="mobile-link block py-3 text-[#475569] font-semibold text-sm border-b border-slate-100">Harga</a>
+            <a href="{{ route('home') }}#faq" class="mobile-link block py-3 text-[#475569] font-semibold text-sm border-b border-slate-100">FAQ</a>
             <a href="{{ route('home') }}#contact" class="mobile-link mt-3 flex items-center justify-center py-3 bg-[#2563EB] text-white font-semibold text-sm rounded-xl shadow-md">
                 Konsultasi Gratis
             </a>

@@ -135,6 +135,6 @@
         {{ $slot }}
     </main>
     <x-footer />
-    <x-chatbot />
+    <x-whatsapp-widget />
 </body>
 </html>
