@@ -76,18 +76,20 @@
                     </div>
 
                     <div>
-                        <label for="technologies" class="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-2">Teknologi Digunakan</label>
-                        <input type="text" name="technologies" id="technologies" value="{{ old('technologies', $portfolio->technologies) }}" placeholder="Contoh: Laravel 12, Tailwind CSS, MySQL"
+                        <label for="technologies" class="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-2">Teknologi Digunakan (Opsional)</label>
+                        <input type="text" name="technologies" id="technologies" value="{{ old('technologies', $portfolio->technologies) }}" placeholder="Contoh: Laravel 12, Tailwind CSS, Alpine.js, MySQL"
                             class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-sm transition-all">
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Bisa diaktifkan (isi teknologi dipisah koma) atau di-offkan (kosongkan jika tidak ingin ditampilkan).</p>
                     </div>
                 </div>
 
                 <!-- URL & Order Row -->
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
-                        <label for="url" class="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-2">Link Live Website (URL)</label>
-                        <input type="url" name="url" id="url" value="{{ old('url', $portfolio->url) }}" placeholder="https://contohwebsite.com"
+                        <label for="url" class="block text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-2">Link Live Website / URL (Opsional)</label>
+                        <input type="url" name="url" id="url" value="{{ old('url', $portfolio->url) }}" placeholder="https://klikweb.id"
                             class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-sm transition-all">
+                        <p class="text-[11px] text-slate-500 mt-1 font-medium">Bisa diaktifkan (isi URL website live) atau di-offkan (kosongkan jika tidak ada link live).</p>
                     </div>
 
                     <div>

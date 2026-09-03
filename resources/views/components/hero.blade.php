@@ -19,9 +19,9 @@
                 <!-- Compact Visual Mockup on Mobile (Placed right above the main title) -->
                 <div class="lg:hidden w-full max-w-[240px] sm:max-w-[320px] mx-auto mb-5 drop-shadow-xl">
                     <div class="relative">
-                        <img src="{{ asset('images/compro/home2.webp') }}" alt="KlikWeb Browser Preview" width="320" height="220" fetchpriority="high" decoding="async" class="w-full h-auto drop-shadow-md">
+                        <img src="{{ asset('images/compro/homeheader.png') }}" alt="KlikWeb Browser Preview" width="320" height="220" fetchpriority="high" decoding="async" class="w-full h-auto drop-shadow-md">
                         <div class="absolute inset-0 flex items-center justify-center px-4 pt-8 sm:pt-10 pb-4">
-                            <img src="{{ asset('images/compro/logo.webp') }}" alt="KlikWeb Logo" width="180" height="50" fetchpriority="high" decoding="async" class="w-3/5 h-auto object-contain">
+                            <img src="{{ asset('images/compro/logo.webp') }}" alt="KlikWeb Logo" width="220" height="60" fetchpriority="high" decoding="async" class="w-[78%] h-auto object-contain">
                         </div>
                     </div>
                 </div>
@@ -56,9 +56,9 @@
             <div class="relative hidden lg:flex items-center justify-end pt-0">
                 <div class="relative z-10 w-full max-w-[480px] sm:max-w-[540px] drop-shadow-2xl">
                     <div class="relative transition-transform duration-500 hover:scale-[1.02]">
-                        <img src="{{ asset('images/compro/home2.webp') }}" alt="KlikWeb Browser Preview" width="540" height="380" fetchpriority="high" decoding="async" class="w-full h-auto drop-shadow-xl">
+                        <img src="{{ asset('images/compro/homeheader.png') }}" alt="KlikWeb Browser Preview" width="540" height="380" fetchpriority="high" decoding="async" class="w-full h-auto drop-shadow-xl">
                         <div class="absolute inset-0 flex items-center justify-center px-6 pt-14 sm:pt-16 pb-8">
-                            <img src="{{ asset('images/compro/logo.webp') }}" alt="KlikWeb Logo" width="280" height="80" fetchpriority="high" decoding="async" class="w-3/5 sm:w-3/5 h-auto object-contain">
+                            <img src="{{ asset('images/compro/logo.webp') }}" alt="KlikWeb Logo" width="340" height="100" fetchpriority="high" decoding="async" class="w-[78%] sm:w-[78%] h-auto object-contain drop-shadow-sm">
                         </div>
                     </div>
                 </div>

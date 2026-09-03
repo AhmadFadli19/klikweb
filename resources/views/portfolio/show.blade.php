@@ -59,7 +59,7 @@
                     @endif
 
                     <div class="pt-4 flex flex-wrap gap-4 items-center">
-                        @if($portfolio->url)
+                        @if(!empty($portfolio->url) && trim($portfolio->url) !== '')
                             <a href="{{ $portfolio->url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-[#2563EB]/25 hover:shadow-xl transition-all duration-300">
                                 <span>Kunjungi Website Live</span>
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -78,7 +78,7 @@
                     <h3 class="text-lg font-bold text-[#0F172A] pb-4 border-b border-[#E2E8F0]">Informasi Proyek</h3>
                     
                     <div class="space-y-4 text-sm">
-                        @if($portfolio->client_name)
+                        @if(!empty($portfolio->client_name) && trim($portfolio->client_name) !== '')
                             <div class="flex justify-between items-center">
                                 <span class="text-[#475569] font-medium">Klien:</span>
                                 <span class="font-bold text-[#0F172A]">{{ $portfolio->client_name }}</span>
@@ -92,14 +92,16 @@
                             </span>
                         </div>
 
-                        @if($portfolio->technologies)
+                        @if(!empty($portfolio->technologies) && trim($portfolio->technologies) !== '')
                             <div class="pt-2">
                                 <span class="text-[#475569] font-medium block mb-2">Teknologi Digunakan:</span>
                                 <div class="flex flex-wrap gap-2">
-                                    @foreach(explode(',', $portfolio->technologies) as $tech)
-                                        <span class="bg-slate-100 text-[#0F172A] text-xs font-semibold px-2.5 py-1 rounded-md">
-                                            {{ trim($tech) }}
-                                        </span>
+                                    @foreach(array_filter(array_map('trim', explode(',', $portfolio->technologies))) as $tech)
+                                        @if($tech !== '')
+                                            <span class="bg-slate-100 text-[#0F172A] text-xs font-semibold px-2.5 py-1 rounded-md border border-[#E2E8F0]">
+                                                {{ $tech }}
+                                            </span>
+                                        @endif
                                     @endforeach
                                 </div>
                             </div>

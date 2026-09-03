@@ -30,8 +30,12 @@ Route::get('/', function () {
     return view('welcome', compact('portfolios', 'settings'));
 })->name('home');
 
+Route::get('/portfolios', [PortfolioFrontendController::class, 'index'])->name('portfolio.index');
+Route::get('/portofolio-all', [PortfolioFrontendController::class, 'index']);
 Route::get('/portfolio/{slug}', [PortfolioFrontendController::class, 'show'])->name('portfolio.show');
 Route::get('/team/{slug}', [TeamFrontendController::class, 'show'])->name('team.show');
+
+Route::get('/api/portfolios/search', [PortfolioFrontendController::class, 'apiSearch'])->name('api.portfolios.search');
 
 // AI Chatbot API Endpoints
 Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
