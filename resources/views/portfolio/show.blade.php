@@ -32,9 +32,9 @@
         <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
             <!-- Breadcrumb Navigation -->
             <nav class="flex items-center gap-2 text-sm text-[#475569] mb-8">
-                <a href="{{ route('home') }}" class="hover:text-[#2563EB] transition-colors flex items-center gap-1 font-medium">
+                <a href="{{ route('home') }}#home" class="hover:text-[#2563EB] transition-colors flex items-center gap-1 font-medium">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1m-6 0h6"/>
                     </svg>
                     Beranda
                 </a>
@@ -111,26 +111,29 @@
     </section>
 
     <!-- Main Portfolio Showcase Slider & Content -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+    <section class="py-12 sm:py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
 
             @php
                 $galleryUrls = $portfolio->gallery_urls;
                 $totalSlides = count($galleryUrls);
             @endphp
 
-            <!-- High Performance Alpine.js Multi-Image Carousel / Slider (Drag, Touch & Keyboards Supported) -->
+            <!-- High Performance Alpine.js Multi-Image Carousel / Slider (Responsive, Touch Swipe & Fullscreen Mode) -->
             <div class="bg-white rounded-3xl overflow-hidden border border-[#E2E8F0] shadow-xl mb-16 select-none"
                 @keydown.window.left="prev()"
                 @keydown.window.right="next()"
+                @keydown.window.escape="isFullscreen = false"
                 x-data="{
                     active: 0,
                     slides: {{ json_encode($galleryUrls) }},
+                    isFullscreen: false,
                     startX: 0,
                     endX: 0,
                     isDragging: false,
                     next() { this.active = (this.active + 1) % this.slides.length },
                     prev() { this.active = (this.active - 1 + this.slides.length) % this.slides.length },
+                    toggleFullscreen() { this.isFullscreen = !this.isFullscreen; },
                     touchStart(e) {
                         this.startX = e.touches ? e.touches[0].clientX : e.clientX;
                         this.isDragging = true;
@@ -144,7 +147,7 @@
                         this.isDragging = false;
                         if (this.startX && this.endX) {
                             const diff = this.startX - this.endX;
-                            if (Math.abs(diff) > 40) {
+                            if (Math.abs(diff) > 35) {
                                 if (diff > 0) { this.next(); }
                                 else { this.prev(); }
                             }
@@ -152,31 +155,47 @@
                         this.startX = 0;
                         this.endX = 0;
                     }
-                }"
-                @mousedown="touchStart($event)"
-                @mousemove="touchMove($event)"
-                @mouseup="touchEnd()"
-                @mouseleave="touchEnd()"
-                @touchstart="touchStart($event)"
-                @touchmove="touchMove($event)"
-                @touchend="touchEnd()">
-                <!-- Browser Header Accent & Counter -->
-                <div class="bg-[#EFF6FF] border-b border-[#E2E8F0] px-6 py-4 flex items-center justify-between">
+                }">
+
+                <!-- Browser Header Accent, URL & Fullscreen Button -->
+                <div class="bg-[#EFF6FF] border-b border-[#E2E8F0] px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
-                        <div class="w-3.5 h-3.5 rounded-full bg-red-400"></div>
-                        <div class="w-3.5 h-3.5 rounded-full bg-yellow-400"></div>
-                        <div class="w-3.5 h-3.5 rounded-full bg-green-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-400"></div>
                     </div>
-                    <div class="bg-white px-5 py-1 rounded-lg text-xs font-mono text-slate-500 border border-[#E2E8F0] truncate max-w-xs sm:max-w-md">
+                    
+                    <div class="bg-white px-4 py-1 rounded-lg text-[11px] sm:text-xs font-mono text-slate-500 border border-[#E2E8F0] truncate max-w-[160px] sm:max-w-md">
                         {{ $portfolio->url ?? 'https://klikweb.id/portfolio/' . $portfolio->slug }}
                     </div>
-                    <div class="text-xs font-bold text-[#2563EB] bg-white px-3 py-1 rounded-md border border-[#BFDBFE]">
-                        <span x-text="active + 1"></span> / {{ $totalSlides }} Foto
+
+                    <div class="flex items-center gap-2">
+                        <!-- Slide Counter Badge -->
+                        <div class="text-xs font-bold text-[#2563EB] bg-white px-2.5 py-1 rounded-lg border border-[#BFDBFE]">
+                            <span x-text="active + 1"></span> / {{ $totalSlides }}
+                        </div>
+
+                        <!-- Fullscreen Toggle Button -->
+                        <button @click="toggleFullscreen()" type="button" title="Perbesar Layar (Fullscreen)"
+                            class="inline-flex items-center gap-1.5 bg-white hover:bg-[#2563EB] hover:text-white text-[#0F172A] px-2.5 py-1 rounded-lg text-xs font-bold border border-[#E2E8F0] transition-all shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                            </svg>
+                            <span class="hidden sm:inline">Fullscreen</span>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Slider Display Area -->
-                <div class="relative bg-slate-900 p-4 sm:p-8 flex items-center justify-center min-h-[420px] lg:min-h-[580px] overflow-hidden">
+                <!-- Flexible Slider Container (Responsive Aspect-Ratio 16/9, No Giant Empty Space) -->
+                <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-slate-950 flex items-center justify-center p-2 sm:p-4 overflow-hidden touch-pan-y"
+                    @mousedown="touchStart($event)"
+                    @mousemove="touchMove($event)"
+                    @mouseup="touchEnd()"
+                    @mouseleave="touchEnd()"
+                    @touchstart="touchStart($event)"
+                    @touchmove="touchMove($event)"
+                    @touchend="touchEnd()">
+
                     <template x-for="(src, index) in slides" :key="index">
                         <div x-show="active === index"
                             x-transition:enter="transition ease-out duration-300"
@@ -185,37 +204,121 @@
                             x-transition:leave="transition ease-in duration-200"
                             x-transition:leave-start="opacity-100 scale-100"
                             x-transition:leave-end="opacity-0 scale-95"
-                            class="w-full flex items-center justify-center">
+                            class="w-full h-full flex items-center justify-center">
                             <img :src="src" :alt="'{{ e($portfolio->title) }} Screenshot ' + (index + 1)"
                                 decoding="async"
                                 loading="lazy"
-                                class="max-w-full h-auto max-h-[680px] object-contain rounded-xl shadow-2xl">
+                                class="w-full h-full max-h-[85vh] object-contain rounded-xl shadow-2xl pointer-events-none">
                         </div>
                     </template>
 
-                    <!-- Navigation Arrow Buttons (if more than 1 image) -->
+                    <!-- Sleek Arrow Navigation Buttons (Sized for Mobile & Tablet without covering chart) -->
                     <template x-if="slides.length > 1">
                         <div>
-                            <button @click="prev()" type="button" aria-label="Sebelumnya" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-[#2563EB] text-white flex items-center justify-center backdrop-blur-sm transition-all shadow-lg hover:scale-110">
+                            <button @click="prev()" type="button" aria-label="Sebelumnya"
+                                class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-[#2563EB] text-white flex items-center justify-center backdrop-blur-sm transition-all shadow-lg hover:scale-110 border border-white/20">
                                 &#10094;
                             </button>
-                            <button @click="next()" type="button" aria-label="Berikutnya" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black/60 hover:bg-[#2563EB] text-white flex items-center justify-center backdrop-blur-sm transition-all shadow-lg hover:scale-110">
+                            <button @click="next()" type="button" aria-label="Berikutnya"
+                                class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-[#2563EB] text-white flex items-center justify-center backdrop-blur-sm transition-all shadow-lg hover:scale-110 border border-white/20">
                                 &#10095;
                             </button>
                         </div>
                     </template>
                 </div>
 
-                <!-- Thumbnail Navigation Strip -->
+                <!-- Non-Cutoff Thumbnail Navigation Strip (Proper Bottom Padding & Overflow) -->
                 <template x-if="slides.length > 1">
-                    <div class="bg-slate-100 p-4 border-t border-[#E2E8F0] flex items-center justify-center gap-3 overflow-x-auto">
+                    <div class="bg-slate-100/90 backdrop-blur-sm px-4 pt-3.5 pb-4 border-t border-[#E2E8F0] flex items-center justify-start sm:justify-center gap-3 overflow-x-auto overflow-y-hidden scrollbar-none touch-pan-x">
                         <template x-for="(src, index) in slides" :key="'thumb-' + index">
                             <button @click="active = index" type="button"
-                                :class="active === index ? 'ring-4 ring-[#2563EB] scale-105 border-white' : 'opacity-60 hover:opacity-100'"
-                                class="relative w-20 h-14 sm:w-24 sm:h-16 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 bg-slate-200">
+                                :class="active === index ? 'ring-2 sm:ring-4 ring-[#2563EB] scale-105 border-white opacity-100' : 'opacity-50 hover:opacity-100'"
+                                class="relative w-16 h-11 sm:w-24 sm:h-16 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 bg-slate-200 focus:outline-none">
                                 <img :src="src" alt="Thumbnail" class="w-full h-full object-cover">
                             </button>
                         </template>
+                    </div>
+                </template>
+
+                <!-- Fullscreen Overlay Modal (Controls Located STRICTLY BELOW Image) -->
+                <template x-teleport="body">
+                    <div x-show="isFullscreen"
+                        x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 scale-95"
+                        x-transition:enter-end="opacity-100 scale-100"
+                        x-transition:leave="transition ease-in duration-200"
+                        x-transition:leave-start="opacity-100 scale-100"
+                        x-transition:leave-end="opacity-0 scale-95"
+                        class="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 select-none"
+                        @keydown.window.escape="isFullscreen = false">
+
+                        <!-- Top Header in Fullscreen -->
+                        <div class="flex items-center justify-between gap-4 text-white pb-3 border-b border-white/10">
+                            <div class="flex items-center gap-3 truncate">
+                                <span class="text-xs sm:text-sm font-bold text-[#BFDBFE] bg-white/10 px-3 py-1 rounded-full border border-white/20">
+                                    <span x-text="active + 1"></span> / <span x-text="slides.length"></span> Foto
+                                </span>
+                                <h4 class="text-sm sm:text-base font-bold truncate text-slate-200 hidden sm:block">
+                                    {{ e($portfolio->title) }}
+                                </h4>
+                            </div>
+
+                            <button @click="isFullscreen = false" type="button" class="inline-flex items-center gap-2 bg-white/10 hover:bg-rose-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border border-white/20">
+                                <span>Tutup Fullscreen</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Center Image Showcase in Fullscreen -->
+                        <div class="relative flex-1 flex items-center justify-center py-4 overflow-hidden touch-pan-y"
+                            @mousedown="touchStart($event)"
+                            @mousemove="touchMove($event)"
+                            @mouseup="touchEnd()"
+                            @mouseleave="touchEnd()"
+                            @touchstart="touchStart($event)"
+                            @touchmove="touchMove($event)"
+                            @touchend="touchEnd()">
+
+                            <template x-for="(src, index) in slides" :key="'fs-' + index">
+                                <div x-show="active === index"
+                                    x-transition:enter="transition ease-out duration-300"
+                                    x-transition:enter-start="opacity-0 scale-95"
+                                    x-transition:enter-end="opacity-100 scale-100"
+                                    x-transition:leave="transition ease-in duration-200"
+                                    x-transition:leave-start="opacity-100 scale-100"
+                                    x-transition:leave-end="opacity-0 scale-95"
+                                    class="w-full h-full flex items-center justify-center">
+                                    <img :src="src" :alt="'{{ e($portfolio->title) }} Screenshot ' + (index + 1)"
+                                        class="max-w-full max-h-[75vh] sm:max-h-[82vh] object-contain rounded-xl shadow-2xl pointer-events-none">
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Dedicated Bottom Navigation Bar in Fullscreen (STRICTLY BELOW IMAGE, 1-ROW FLEX) -->
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 sm:gap-4 w-full">
+                            <button @click="prev()" type="button" class="flex-shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-white/10 hover:bg-[#2563EB] text-white rounded-xl text-xs sm:text-sm font-bold transition-all border border-white/20 flex items-center justify-center gap-1.5 shadow-md">
+                                <span>&#10094;</span>
+                                <span class="hidden sm:inline">Sebelumnya</span>
+                            </button>
+
+                            <!-- Fullscreen Strip (Hidden Native Scrollbar) -->
+                            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 max-w-[200px] sm:max-w-md touch-pan-x" style="-ms-overflow-style: none; scrollbar-width: none;">
+                                <template x-for="(src, index) in slides" :key="'fs-thumb-' + index">
+                                    <button @click="active = index" type="button"
+                                        :class="active === index ? 'ring-2 ring-[#2563EB] scale-110 border-white opacity-100' : 'opacity-40 hover:opacity-100'"
+                                        class="w-10 h-7 sm:w-12 sm:h-8 rounded-lg overflow-hidden border border-white/30 transition-all flex-shrink-0 bg-slate-800 focus:outline-none">
+                                        <img :src="src" alt="Thumbnail" class="w-full h-full object-cover">
+                                    </button>
+                                </template>
+                            </div>
+
+                            <button @click="next()" type="button" class="flex-shrink-0 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-white/10 hover:bg-[#2563EB] text-white rounded-xl text-xs sm:text-sm font-bold transition-all border border-white/20 flex items-center justify-center gap-1.5 shadow-md">
+                                <span class="hidden sm:inline">Berikutnya</span>
+                                <span>&#10095;</span>
+                            </button>
+                        </div>
                     </div>
                 </template>
             </div>

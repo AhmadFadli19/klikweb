@@ -60,7 +60,7 @@
                 <div class="grid md:grid-cols-2 gap-6">
                     <div>
                         <label for="whatsapp_number" class="block text-sm font-bold text-[#0F172A] mb-2">Nomor WhatsApp (Gunakan Format 62...)</label>
-                        <input type="text" name="whatsapp_number" id="whatsapp_number" value="{{ old('whatsapp_number', $settings['whatsapp_number'] ?? '6281234567890') }}" placeholder="6281234567890"
+                        <input type="text" name="whatsapp_number" id="whatsapp_number" value="{{ old('whatsapp_number', $settings['whatsapp_number'] ?? '6281285244048') }}" placeholder="6281285244048"
                             class="w-full px-4 py-3 rounded-xl border border-[#E2E8F0] focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB] outline-none text-sm transition-all">
                     </div>
 

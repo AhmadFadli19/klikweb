@@ -1,6 +1,6 @@
 @props([
-    'title' => 'KlikWeb - Jasa Pembuatan Website Profesional & Terpercaya',
-    'metaDescription' => 'KlikWeb membantu bisnis, perusahaan, dan UMKM memiliki website profesional berkinerja tinggi, responsif, cepat (90%+), dan siap meningkatkan kredibilitas.',
+    'title' => 'KlikWeb - Jasa Pembuatan Website Profesional & Terpercaya Indonesia',
+    'metaDescription' => 'KlikWeb (KlikWeb Dev) membantu bisnis, perusahaan, dan UMKM memiliki website profesional berkinerja tinggi, responsif, cepat (90%+), dan siap meningkatkan kredibilitas di Google Search Console.',
     'ogImage' => asset('images/logo/logo-klikweb.png'),
     'ogType' => 'website',
 ])
@@ -12,14 +12,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
 
-    <!-- High SEO Meta Tags -->
+    <!-- High SEO Meta Tags for Google Console & Top Ranking -->
     <meta name="description" content="{{ $metaDescription }}">
-    <meta name="keywords" content="Jasa Pembuatan Website, Website Profesional, KlikWeb, Web Developer Indonesia, Laravel Website, Corporate Web">
-    <meta name="robots" content="index, follow">
+    <meta name="keywords" content="KlikWeb, KlikWeb Dev, klikweb.blog, Jasa Pembuatan Website, Jasa Web Developer Jakarta, Jasa Bikin Website Profesional, Web Developer Indonesia, Website Murah Kencang, KlikWeb Digital">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="KlikWeb Dev">
     <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
 
     <!-- Open Graph / Facebook Meta -->
     <meta property="og:type" content="{{ $ogType }}">
+    <meta property="og:site_name" content="KlikWeb">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $metaDescription }}">
     <meta property="og:image" content="{{ $ogImage }}">
@@ -30,6 +33,79 @@
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
+
+    <!-- JSON-LD Global Organization & Website Structured Data for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Organization",
+      "name": "KlikWeb",
+      "alternateName": "KlikWeb Dev",
+      "url": "https://klikweb.blog",
+      "logo": "{{ asset('images/logo/logo-klikweb.png') }}",
+      "contactPoint": {
+        "@@type": "ContactPoint",
+        "email": "klikweb26@gmail.com",
+        "contactType": "customer service"
+      },
+      "address": {
+        "@@type": "PostalAddress",
+        "streetAddress": "Jl. Kebon Bawang III No. 40, Kebon Bawang, Tanjung Priok",
+        "addressLocality": "Jakarta Utara",
+        "addressRegion": "DKI Jakarta",
+        "countryName": "Indonesia"
+      },
+      "sameAs": [
+        "https://www.instagram.com/klikwebdev?igsi=a2R4Zjg2djU5c3B0"
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD Google Sitelinks Navigation Schema (Creates Sitelinks in Google Search) -->
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "ItemList",
+      "itemListElement": [
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 1,
+          "name": "Beranda",
+          "url": "https://klikweb.blog/#home"
+        },
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 2,
+          "name": "Portofolio Website",
+          "url": "https://klikweb.blog/#portfolio"
+        },
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 3,
+          "name": "Layanan Web",
+          "url": "https://klikweb.blog/#services"
+        },
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 4,
+          "name": "Harga & Paket",
+          "url": "https://klikweb.blog/#pricing"
+        },
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 5,
+          "name": "Tentang KlikWeb",
+          "url": "https://klikweb.blog/#about"
+        },
+        {
+          "@@type": "SiteNavigationElement",
+          "position": 6,
+          "name": "Konsultasi Gratis",
+          "url": "https://klikweb.blog/#contact"
+        }
+      ]
+    }
+    </script>
 
     <!-- Preconnect & Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,5 +126,6 @@
         {{ $slot }}
     </main>
     <x-footer />
+    <x-chatbot />
 </body>
 </html>

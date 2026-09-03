@@ -25,6 +25,17 @@ section[id],
     --color-border: #E2E8F0;
 }
 
+/* Hide scrollbars cleanly for mobile horizontal sliders */
+.no-scrollbar::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+.no-scrollbar {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+}
+
 /* Rich Content HTML Styling for Project Descriptions */
 .rich-content h1 {
     font-size: 1.875rem;

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\AiKnowledge;
 use App\Models\Portfolio;
 use App\Models\SiteSetting;
 use App\Models\User;
@@ -113,12 +114,48 @@ class DatabaseSeeder extends Seeder
             ['key' => 'hero_title', 'value' => 'Solusi Website Modern untuk Mendorong Pertumbuhan Bisnis Anda', 'group' => 'hero'],
             ['key' => 'hero_description', 'value' => 'Kami membantu bisnis, perusahaan, dan UMKM memiliki website berkinerja tinggi, responsif, elegan, serta siap pakai.', 'group' => 'hero'],
             ['key' => 'about_title', 'value' => 'Membangun Kehadiran Digital yang Kuat & Berdampak', 'group' => 'about'],
-            ['key' => 'whatsapp_number', 'value' => '6281234567890', 'group' => 'contact'],
-            ['key' => 'contact_email', 'value' => 'halo@klikweb.id', 'group' => 'contact'],
+            ['key' => 'whatsapp_number', 'value' => '6281285244048', 'group' => 'contact'],
+            ['key' => 'contact_email', 'value' => 'klikweb26@gmail.com', 'group' => 'contact'],
         ];
 
         foreach ($settings as $setting) {
             SiteSetting::updateOrCreate(['key' => $setting['key']], $setting);
+        }
+
+        // 4. Create Sample AI Knowledge Base
+        $aiKnowledges = [
+            [
+                'topic' => 'Layanan & Paket Harga Website KlikWeb',
+                'content' => 'KlikWeb menyediakan jasa pembuatan website profesional, cepat (90%+), responsif, dan ramah SEO. Pilihan paket meliputi:
+1. Paket UMKM / Landing Page: Mulai Rp 1.500.000 (Desain modern 1 halaman, WhatsApp CTA, Domain & Hosting, SSL, SEO Dasar).
+2. Paket Company Profile / Perusahaan: Mulai Rp 3.000.000 (Halaman lengkap Home, About, Services, Portofolio, Contact, CMS Admin untuk isi konten sendiri, SEO Tinggi).
+3. Paket E-Commerce / Custom App: Mulai Rp 5.000.000+ (Katalog produk, Payment Gateway, Sistem Order, CMS Admin Lengkap).',
+                'is_active' => true,
+                'order' => 1,
+            ],
+            [
+                'topic' => 'Alamat Kantor & Kontak Resmi KlikWeb',
+                'content' => 'Alamat Kantor KlikWeb Dev: Jl. Kebon Bawang III No. 40, Kebon Bawang, Tanjung Priok, Jakarta Utara.
+Email: klikweb26@gmail.com
+WhatsApp Resmi Admin: +62 812-8524-4048 (Tautan Chat: https://wa.me/6281285244048)
+Instagram Resmi: @klikwebdev (https://www.instagram.com/klikwebdev)',
+                'is_active' => true,
+                'order' => 2,
+            ],
+            [
+                'topic' => 'Teknologi & Keunggulan KlikWeb',
+                'content' => 'Keunggulan KlikWeb:
+- Kecepatan & Performa Tinggi (90%+ di Google PageSpeed Insights).
+- CMS Admin bawaan sehingga pengguna bisa mengubah isi konten, foto slider, portofolio, dan deskripsi secara mandiri.
+- SEO Teroptimasi untuk Google Search Console (Siap naik ke halaman 1 Google).
+- Garansi dan pemeliharaan gratis.',
+                'is_active' => true,
+                'order' => 3,
+            ],
+        ];
+
+        foreach ($aiKnowledges as $ak) {
+            AiKnowledge::updateOrCreate(['topic' => $ak['topic']], $ak);
         }
     }
 }
