@@ -54,14 +54,14 @@ Route::get('/sitemap.xml', function () {
     $xml = '<?xml version="1.0" encoding="UTF-8"?>';
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
-    // Main Homepage Sitelinks
+    // Main Homepage & Catalog Sitelinks
     $xml .= '<url><loc>' . $baseUrl . '</loc><changefreq>daily</changefreq><priority>1.0</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#about</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#team</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/portfolios</loc><changefreq>daily</changefreq><priority>0.95</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#portfolio</loc><changefreq>daily</changefreq><priority>0.9</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#services</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#pricing</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#contact</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/#pricing</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/#process</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/#solutions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>' . $baseUrl . '/#faq</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
 
     // Portfolio Sub-pages
     foreach ($portfolios as $p) {

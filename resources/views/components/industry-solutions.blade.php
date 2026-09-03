@@ -1,4 +1,4 @@
-<section class="py-10 sm:py-16 lg:py-20 bg-[#EFF6FF]">
+<section id="solutions" class="py-10 sm:py-16 lg:py-20 bg-[#EFF6FF]">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div class="text-center mb-6 sm:mb-14">
             <span class="inline-block text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#2563EB] bg-white px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full border border-[#BFDBFE] shadow-sm">
