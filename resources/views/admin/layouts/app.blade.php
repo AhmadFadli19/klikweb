@@ -31,7 +31,7 @@
                 Dashboard Overview
             </a>
 
-            <a href="{{ route('admin.portfolios.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('admin.portfolios.*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+            <a href="{{ url('/admin/portfolios') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->is('admin/portfolios*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                 </svg>
@@ -52,7 +52,7 @@
                 Pengetahuan AI Chatbot
             </a>
 
-            <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->routeIs('admin.settings.*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+            <a href="{{ url('/admin/settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all {{ request()->is('admin/settings*') ? 'bg-[#2563EB] text-white shadow-lg shadow-[#2563EB]/30 font-semibold' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 012.828 0l2.828 2.828a2 2 0 010 2.828l-8.485 8.485M7 17h.01"/>
                 </svg>

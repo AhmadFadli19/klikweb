@@ -5,6 +5,19 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+// Auto-invalidate stale route cache & config cache on deployment
+$bootstrapCacheDir = __DIR__.'/../bootstrap/cache/';
+$webRoutes = __DIR__.'/../routes/web.php';
+
+if (file_exists($webRoutes) && is_dir($bootstrapCacheDir)) {
+    $webMtime = filemtime($webRoutes);
+    foreach (glob($bootstrapCacheDir . '*.php') as $cacheFile) {
+        if (filemtime($cacheFile) < $webMtime) {
+            @unlink($cacheFile);
+        }
+    }
+}
+
 // Determine if the application is in maintenance mode...
 if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
     require $maintenance;
