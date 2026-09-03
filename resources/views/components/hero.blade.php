@@ -8,7 +8,7 @@
 <section id="home" class="relative min-h-[640px] lg:min-h-[720px] bg-[#EFF6FF] overflow-hidden pt-24 lg:pt-28 pb-16">
     <!-- Star Glow Accent from logo_compro zip -->
     <div class="absolute top-[10%] right-[-5%] w-[450px] sm:w-[550px] lg:w-[680px] pointer-events-none opacity-80 z-0">
-        <img src="{{ asset('images/compro/Union (6).png') }}" alt="" class="w-full h-auto">
+        <img src="{{ asset('images/compro/Union (6).png') }}" alt="" width="680" height="680" decoding="async" loading="lazy" class="w-full h-auto">
     </div>
     <div class="absolute top-[-100px] left-[-100px] w-[500px] h-[500px] bg-[#2563EB]/10 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -42,13 +42,13 @@
                 </div>
             </div>
 
-            <!-- Right Visual Mockup with home2.png and logo.png from logo_compro -->
+            <!-- Right Visual Mockup with home2.png and logo.png (Optimized High Priority LCP) -->
             <div class="relative flex items-center justify-center lg:justify-end pt-6 lg:pt-0">
                 <div class="relative z-10 w-full max-w-[480px] sm:max-w-[540px] drop-shadow-2xl">
                     <div class="relative transition-transform duration-500 hover:scale-[1.02]">
-                        <img src="{{ asset('images/compro/home2.png') }}" alt="KlikWeb Browser Preview" class="w-full h-auto drop-shadow-xl">
+                        <img src="{{ asset('images/compro/home2.png') }}" alt="KlikWeb Browser Preview" width="540" height="380" fetchpriority="high" decoding="async" class="w-full h-auto drop-shadow-xl">
                         <div class="absolute inset-0 flex items-center justify-center px-6 pt-14 sm:pt-16 pb-8">
-                            <img src="{{ asset('images/compro/logo.png') }}" alt="KlikWeb Logo" class="w-3/5 sm:w-3/5 h-auto object-contain">
+                            <img src="{{ asset('images/compro/logo.png') }}" alt="KlikWeb Logo" width="280" height="80" fetchpriority="high" decoding="async" class="w-3/5 sm:w-3/5 h-auto object-contain">
                         </div>
                     </div>
                 </div>

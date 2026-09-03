@@ -12,6 +12,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
 
+    <!-- Official KlikWeb Favicon & Touch Icon -->
+    <link rel="icon" type="image/png" href="{{ asset('images/logo/logo-klikweb.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/logo/logo-klikweb.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logo/logo-klikweb.png') }}">
+
     <!-- High SEO Meta Tags for Google Console & Top Ranking -->
     <meta name="description" content="{{ $metaDescription }}">
     <meta name="keywords" content="KlikWeb, KlikWeb Dev, klikweb.blog, Jasa Pembuatan Website, Jasa Web Developer Jakarta, Jasa Bikin Website Profesional, Web Developer Indonesia, Website Murah Kencang, KlikWeb Digital">
@@ -34,7 +39,20 @@
     <meta name="twitter:description" content="{{ $metaDescription }}">
     <meta name="twitter:image" content="{{ $ogImage }}">
 
-    <!-- JSON-LD Global Organization & Website Structured Data for Search Engines -->
+    <!-- Preload Critical Hero LCP Assets (Reduces FCP/LCP for 90%+ PageSpeed) -->
+    <link rel="preload" as="image" href="{{ asset('images/compro/logo.png') }}" fetchpriority="high">
+    <link rel="preload" as="image" href="{{ asset('images/compro/home2.png') }}" fetchpriority="high">
+
+    <!-- Preconnect & Asynchronous Non-Blocking Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    </noscript>
+
+    <!-- JSON-LD Global Organization & Website Structured Data -->
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -61,7 +79,7 @@
     }
     </script>
 
-    <!-- JSON-LD Google Sitelinks Navigation Schema (Creates Sitelinks in Google Search) -->
+    <!-- JSON-LD Google Sitelinks Navigation Schema -->
     <script type="application/ld+json">
     {
       "@@context": "https://schema.org",
@@ -107,16 +125,8 @@
     }
     </script>
 
-    <!-- Preconnect & Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Vite Assets -->
+    <!-- Vite Compiled Assets -->
     @vite(['resources/css/app.css'])
-
-    <!-- Alpine.js for Ultra-Fast Slider & Interactivity -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     {{ $head ?? '' }}
 </head>
@@ -127,5 +137,8 @@
     </main>
     <x-footer />
     <x-chatbot />
+
+    <!-- Defer Non-Critical JavaScript to End of Body for 0 Blocking Time -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </body>
 </html>
