@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to sensitive hidden files & directories (.env, .git, etc.)
+    RewriteRule ^(\.env|\.git|composer\.json|composer\.lock|package\.json|package-lock\.json|storage/logs) - [F,L]
+
+    # Automatically rewrite all requests to the /public directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
