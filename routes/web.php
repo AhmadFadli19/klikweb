@@ -114,8 +114,21 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Portfolio CRUD
         Route::resource('portfolios', PortfolioController::class);
 
-        // Team Members CRUD
-        Route::resource('teams', TeamMemberController::class);
+        // Team Members CRUD (Explicit Routes & Aliases)
+        Route::get('/teams', [TeamMemberController::class, 'index'])->name('teams.index');
+        Route::get('/teams/create', [TeamMemberController::class, 'create'])->name('teams.create');
+        Route::post('/teams', [TeamMemberController::class, 'store'])->name('teams.store');
+        Route::get('/teams/{team}/edit', [TeamMemberController::class, 'edit'])->name('teams.edit');
+        Route::put('/teams/{team}', [TeamMemberController::class, 'update'])->name('teams.update');
+        Route::delete('/teams/{team}', [TeamMemberController::class, 'destroy'])->name('teams.destroy');
+
+        // Aliases for /admin/team (Singular version fallback)
+        Route::get('/team', [TeamMemberController::class, 'index']);
+        Route::get('/team/create', [TeamMemberController::class, 'create']);
+        Route::post('/team', [TeamMemberController::class, 'store']);
+        Route::get('/team/{team}/edit', [TeamMemberController::class, 'edit']);
+        Route::put('/team/{team}', [TeamMemberController::class, 'update']);
+        Route::delete('/team/{team}', [TeamMemberController::class, 'destroy']);
 
         // AI Knowledge Base CMS & Excel Import
         Route::get('/ai-knowledge', [AiKnowledgeController::class, 'index'])->name('ai-knowledge.index');
