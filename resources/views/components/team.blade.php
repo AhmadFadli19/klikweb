@@ -33,7 +33,7 @@
         <!-- Team Members Grid -->
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             @foreach($members as $member)
-                <a href="{{ route('team.show', $member->slug) }}" class="group bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md hover:shadow-2xl hover:border-[#2563EB]/40 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden block">
+                <a href="{{ url('/team/' . $member->slug) }}" class="group bg-white rounded-3xl p-6 sm:p-8 border border-[#E2E8F0] shadow-md hover:shadow-2xl hover:border-[#2563EB]/40 transition-all duration-300 flex flex-col items-center text-center relative overflow-hidden block">
                     <!-- Top Gradient Glow Accent -->
                     <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#2563EB] via-indigo-600 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 

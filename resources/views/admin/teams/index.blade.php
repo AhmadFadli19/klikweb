@@ -56,7 +56,7 @@
                                     </div>
                                     <div>
                                         <h4 class="font-bold text-[#0F172A]">{{ $m->name }}</h4>
-                                        <a href="{{ route('team.show', $m->slug) }}" target="_blank" class="text-[11px] font-semibold text-[#2563EB] hover:underline">
+                                        <a href="{{ url('/team/' . $m->slug) }}" target="_blank" class="text-[11px] font-semibold text-[#2563EB] hover:underline">
                                             Lihat Halaman Detail &rarr;
                                         </a>
                                     </div>
