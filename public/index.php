@@ -5,15 +5,16 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
-// Auto-invalidate stale route cache & config cache on deployment
+// Auto-invalidate ONLY stale route cache files (NEVER touch config.php or database credentials)
 $bootstrapCacheDir = __DIR__.'/../bootstrap/cache/';
 $webRoutes = __DIR__.'/../routes/web.php';
 
 if (file_exists($webRoutes) && is_dir($bootstrapCacheDir)) {
     $webMtime = filemtime($webRoutes);
-    foreach (glob($bootstrapCacheDir . '*.php') as $cacheFile) {
-        if (filemtime($cacheFile) < $webMtime) {
-            @unlink($cacheFile);
+    foreach (['routes-v7.php', 'routes.php'] as $routeCacheFileName) {
+        $routeCacheFile = $bootstrapCacheDir . $routeCacheFileName;
+        if (file_exists($routeCacheFile) && filemtime($routeCacheFile) < $webMtime) {
+            @unlink($routeCacheFile);
         }
     }
 }
