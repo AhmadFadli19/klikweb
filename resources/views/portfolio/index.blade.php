@@ -3,7 +3,7 @@
     meta-description="Jelajahi seluruh karya pembuatan website profesional, e-commerce, company profile, dan aplikasi web oleh KlikWeb. Berkinerja tinggi, responsif, dan siap tingkatkan bisnis Anda.">
 
     <!-- Hero Header Banner -->
-    <section class="relative pt-32 pb-16 bg-gradient-to-b from-[#EFF6FF] via-white to-white overflow-hidden border-b border-[#E2E8F0]">
+    <section class="relative pt-32 pb-16 bg-gradient-to-b from-[#EFF6FF] via-white to-white border-b border-[#E2E8F0] z-20">
         <div class="absolute top-0 right-1/4 w-96 h-96 bg-[#BFDBFE]/30 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
@@ -25,7 +25,7 @@
             </p>
 
             <!-- Live Search & Autocomplete Form -->
-            <div class="mt-8 max-w-3xl mx-auto space-y-4" 
+            <div class="mt-8 max-w-3xl mx-auto space-y-4 relative z-30" 
                 x-data="{
                     search: '{{ request('search') }}',
                     suggestions: [],
@@ -56,7 +56,7 @@
                 }"
                 @click.away="showDropdown = false">
                 
-                <form action="{{ route('portfolio.index') }}" method="GET" class="relative">
+                <form action="{{ route('portfolio.index') }}" method="GET" class="relative z-40">
                     @if(request('category'))
                         <input type="hidden" name="category" value="{{ request('category') }}">
                     @endif
@@ -85,7 +85,7 @@
                         x-transition:enter="transition ease-out duration-200"
                         x-transition:enter-start="opacity-0 -translate-y-2"
                         x-transition:enter-end="opacity-100 translate-y-0"
-                        class="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-[#BFDBFE] shadow-2xl overflow-hidden z-30 text-left">
+                        class="absolute left-0 right-0 top-full mt-2 bg-white rounded-2xl border border-[#BFDBFE] shadow-[0_20px_50px_rgba(15,23,42,0.25)] overflow-hidden z-50 text-left">
                         <div class="p-2.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
                             <span>Rekomendasi Hasil Pencarian:</span>
                             <span class="text-[11px] text-[#2563EB]" x-text="suggestions.length + ' Proyek Ditemukan'"></span>
@@ -109,38 +109,6 @@
                     </div>
                 </form>
 
-                <!-- Quick Recommendation Query Chips -->
-                <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs">
-                    <span class="text-slate-400 font-medium text-[11px]">Popular:</span>
-                    <a href="{{ route('portfolio.index', ['search' => 'Company Profile']) }}" class="text-[11px] bg-white hover:bg-[#2563EB] hover:text-white text-[#2563EB] px-2.5 py-1 rounded-full border border-[#BFDBFE] transition-all shadow-sm">
-                        🏢 Company Profile
-                    </a>
-                    <a href="{{ route('portfolio.index', ['search' => 'E-Commerce']) }}" class="text-[11px] bg-white hover:bg-[#2563EB] hover:text-white text-[#2563EB] px-2.5 py-1 rounded-full border border-[#BFDBFE] transition-all shadow-sm">
-                        🛒 E-Commerce
-                    </a>
-                    <a href="{{ route('portfolio.index', ['search' => 'Laravel']) }}" class="text-[11px] bg-white hover:bg-[#2563EB] hover:text-white text-[#2563EB] px-2.5 py-1 rounded-full border border-[#BFDBFE] transition-all shadow-sm">
-                        ⚡ Laravel
-                    </a>
-                    <a href="{{ route('portfolio.index', ['search' => 'Financial']) }}" class="text-[11px] bg-white hover:bg-[#2563EB] hover:text-white text-[#2563EB] px-2.5 py-1 rounded-full border border-[#BFDBFE] transition-all shadow-sm">
-                        💼 Financial
-                    </a>
-                </div>
-
-                <!-- Category Filter Pills -->
-                @if(isset($categories) && count($categories) > 0)
-                    <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pt-2 pb-1" style="-ms-overflow-style: none; scrollbar-width: none;">
-                        <a href="{{ route('portfolio.index') }}"
-                            class="flex-shrink-0 text-xs font-bold px-4 py-2 rounded-full border transition-all shadow-sm {{ !request('category') && !request('search') ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#475569] hover:bg-slate-50 border-[#E2E8F0]' }}">
-                            Semua Proyek
-                        </a>
-                        @foreach($categories as $cat)
-                            <a href="{{ route('portfolio.index', ['category' => $cat]) }}"
-                                class="flex-shrink-0 text-xs font-bold px-4 py-2 rounded-full border transition-all shadow-sm {{ request('category') === $cat ? 'bg-[#2563EB] text-white border-[#2563EB]' : 'bg-white text-[#475569] hover:bg-slate-50 border-[#E2E8F0]' }}">
-                                {{ $cat }}
-                            </a>
-                        @endforeach
-                    </div>
-                @endif
             </div>
         </div>
     </section>
@@ -148,30 +116,6 @@
     <!-- Main Portfolio Catalog Grid -->
     <section class="py-12 sm:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-
-            @if(request('search') || request('category'))
-                <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 sm:p-4 rounded-2xl shadow-sm">
-                    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#0F172A] min-w-0">
-                        <span class="text-slate-600 font-medium">Menampilkan hasil:</span>
-                        @if(request('search'))
-                            <span class="font-bold text-[#2563EB] bg-white px-2.5 py-1 rounded-lg border border-[#BFDBFE] max-w-full truncate">
-                                "{{ request('search') }}"
-                            </span>
-                        @endif
-                        @if(request('category'))
-                            <span class="font-bold text-[#2563EB] bg-white px-2.5 py-1 rounded-lg border border-[#BFDBFE] max-w-full truncate">
-                                {{ request('category') }}
-                            </span>
-                        @endif
-                    </div>
-                    <a href="{{ route('portfolio.index') }}" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#2563EB] hover:text-white bg-white hover:bg-[#2563EB] px-3 py-1.5 rounded-xl border border-[#BFDBFE] transition-all shadow-sm flex-shrink-0 self-start sm:self-auto">
-                        <span>Hapus Filter</span>
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </a>
-                </div>
-            @endif
 
             @if($portfolios->count() > 0)
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
