@@ -57,10 +57,8 @@
         class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-r from-[#2563EB] via-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-[0_10px_25px_rgba(37,99,235,0.4)] hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white focus:outline-none">
         
         <!-- Bot Icon when Closed -->
-        <div x-show="!isOpen" class="flex items-center justify-center">
-            <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-            </svg>
+        <div x-show="!isOpen" class="flex items-center justify-center p-3 sm:p-3.5">
+            <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-7 h-7 sm:w-8 sm:h-8 object-contain">
             <span class="absolute -top-1 -right-1 flex h-4 w-4">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
@@ -89,8 +87,8 @@
         <!-- Chat Header -->
         <div class="bg-gradient-to-r from-[#2563EB] via-blue-600 to-indigo-600 text-white p-4 flex items-center justify-between border-b border-white/10">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-xl shadow-inner border border-white/30">
-                    🤖
+                <div class="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center p-2 shadow-inner border border-white/30">
+                    <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <h3 class="font-bold text-sm leading-tight text-white flex items-center gap-1.5">
@@ -117,8 +115,8 @@
                 <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start items-start gap-2.5'">
                     <!-- AI Avatar Icon for bot -->
                     <template x-if="msg.role === 'bot'">
-                        <div class="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs flex-shrink-0 mt-1 shadow-sm">
-                            🤖
+                        <div class="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center p-1.5 flex-shrink-0 mt-1 shadow-sm">
+                            <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                         </div>
                     </template>
 
@@ -133,8 +131,8 @@
 
             <!-- Loading Bouncing Indicator -->
             <div x-show="isLoading" x-cloak class="flex items-center gap-2 text-slate-400">
-                <div class="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-xs flex-shrink-0">
-                    🤖
+                <div class="w-7 h-7 rounded-full bg-[#2563EB] text-white flex items-center justify-center p-1.5 flex-shrink-0">
+                    <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                 </div>
                 <div class="bg-white border border-[#E2E8F0] px-4 py-3 rounded-2xl rounded-tl-none flex items-center gap-1.5 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-[#2563EB] animate-bounce"></span>

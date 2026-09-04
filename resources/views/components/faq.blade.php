@@ -67,8 +67,8 @@
                 <button @click="isChatOpen = !isChatOpen; if(isChatOpen) scrollToBottom();" type="button"
                     class="mt-4 w-full bg-gradient-to-r from-[#2563EB] via-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white p-3.5 sm:p-4 rounded-2xl shadow-md border border-white/20 flex items-center justify-between transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.99] group">
                     <div class="flex items-center gap-2.5 text-left">
-                        <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-lg shadow-inner border border-white/30 group-hover:rotate-12 transition-transform">
-                            🤖
+                        <div class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center p-2 shadow-inner border border-white/30 group-hover:rotate-12 transition-transform">
+                            <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                         </div>
                         <div>
                             <h3 class="font-bold text-xs sm:text-sm leading-tight text-white flex items-center gap-1.5">
@@ -104,8 +104,8 @@
                         <template x-for="(msg, index) in messages" :key="index">
                             <div :class="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start items-start gap-2'">
                                 <template x-if="msg.role === 'bot'">
-                                    <div class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-[10px] flex-shrink-0 mt-0.5 shadow-sm">
-                                        🤖
+                                    <div class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center p-1 flex-shrink-0 mt-0.5 shadow-sm">
+                                        <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                                     </div>
                                 </template>
                                 <div :class="msg.role === 'user' 
@@ -118,8 +118,8 @@
 
                         <!-- Loading Indicator -->
                         <div x-show="isLoading" x-cloak class="flex items-center gap-2 text-slate-400">
-                            <div class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center text-[10px] flex-shrink-0">
-                                🤖
+                            <div class="w-6 h-6 rounded-full bg-[#2563EB] text-white flex items-center justify-center p-1 flex-shrink-0">
+                                <img src="{{ asset('images/compro/Vector (1).png') }}" alt="AI Logo" class="w-full h-full object-contain">
                             </div>
                             <div class="bg-white border border-[#E2E8F0] px-3.5 py-2.5 rounded-2xl rounded-tl-none flex items-center gap-1.5 shadow-sm">
                                 <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-bounce"></span>
@@ -161,51 +161,51 @@
             </div>
 
             <!-- Right Column: Accordion FAQ Items -->
-            <div class="lg:col-span-7 space-y-3 pt-2 lg:pt-0">
-                <details class="group bg-white border border-[#E2E8F0] rounded-xl sm:rounded-2xl p-4 sm:p-5 cursor-pointer shadow-sm">
-                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none">
+            <div class="lg:col-span-7 space-y-2 pt-2 lg:pt-0">
+                <details class="group bg-transparent p-4 sm:p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none select-none">
                         <span>Berapa lama proses pembuatan website?</span>
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3">
+                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed pt-1">
                         Waktu pengerjaan disesuaikan dengan kompleksitas proyek. Rata-rata pengerjaan website company profile memakan waktu 2-4 minggu, sementara proyek yang lebih kompleks dapat memakan waktu 6-8 minggu. Timeline detail disampaikan saat sesi konsultasi.
                     </p>
                 </details>
 
-                <details class="group bg-white border border-[#E2E8F0] rounded-xl sm:rounded-2xl p-4 sm:p-5 cursor-pointer shadow-sm">
-                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none">
+                <details class="group bg-transparent p-4 sm:p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none select-none">
                         <span>Apakah saya bisa mengubah konten website sendiri setelah selesai?</span>
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3">
+                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed pt-1">
                         Ya, kami menyediakan CMS yang mudah digunakan sehingga Anda dapat mengupdate konten secara mandiri. Kami juga memberikan panduan penggunaan setelah website selesai.
                     </p>
                 </details>
 
-                <details class="group bg-white border border-[#E2E8F0] rounded-xl sm:rounded-2xl p-4 sm:p-5 cursor-pointer shadow-sm">
-                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none">
+                <details class="group bg-transparent p-4 sm:p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none select-none">
                         <span>Bagaimana jika saya belum tahu persis kebutuhan website saya?</span>
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3">
+                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed pt-1">
                         Tidak masalah. Kami akan membantu Anda mengidentifikasi kebutuhan melalui sesi konsultasi awal dan memandu jenis website yang paling sesuai dengan tujuan bisnis Anda.
                     </p>
                 </details>
 
-                <details class="group bg-white border border-[#E2E8F0] rounded-xl sm:rounded-2xl p-4 sm:p-5 cursor-pointer shadow-sm">
-                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none">
+                <details class="group bg-transparent p-4 sm:p-5 cursor-pointer">
+                    <summary class="flex items-center justify-between text-xs sm:text-base font-bold text-[#0F172A] list-none select-none">
                         <span>Apakah KlikWeb hanya melayani industri yang disebutkan di atas?</span>
-                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#2563EB] group-open:rotate-180 transition-transform flex-shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
                     </summary>
-                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3">
+                    <p class="mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed pt-1">
                         Tidak. Industri yang disebutkan adalah contoh area di mana kami memiliki pengalaman. Kami terbuka untuk berbagai jenis industri dan bisnis. Konsultasikan kebutuhan Anda untuk solusi tepat.
                     </p>
                 </details>
