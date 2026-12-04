@@ -193,7 +193,7 @@ export default function websiteBuilder() {
         },
         validate() {
             this.errors = Object.fromEntries(
-                Object.entries(validateBrief(this.brief)).map(([k, v]) => [
+                Object.entries(validateBrief(this.brief, false)).map(([k, v]) => [
                     k,
                     [v],
                 ]),
@@ -557,7 +557,7 @@ export default function websiteBuilder() {
         get ready() {
             return (
                 !!this.copy &&
-                !Object.keys(validateBrief(this.brief)).length &&
+                !Object.keys(validateBrief(this.brief, false)).length &&
                 validEditableCopy(this.copy)
             );
         },

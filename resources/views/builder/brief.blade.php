@@ -6,6 +6,6 @@
         <x-builder-field label="Tentang usaha Anda" field="description" model="brief.description" max="1500" required multiline hint="Apa yang Anda tawarkan? Ceritakan hal yang memang ada di usaha Anda." />
         <x-builder-field label="Siapa pelanggan Anda?" field="audience" model="brief.audience" hint="Opsional. Misalnya warga sekitar atau pemilik usaha kecil." />
         <div class="builder-field"><label for="field-goal">Tujuan utama *</label><select id="field-goal" x-model="brief.goal" :aria-invalid="!!error('goal')" aria-describedby="error-goal"><option value="order" :disabled="brief.type === 'service'">Pesan produk lewat WhatsApp</option><option value="consult">Konsultasi lewat WhatsApp</option></select><p id="error-goal" class="field-error" x-text="error('goal')"></p></div>
-        <x-builder-field label="WhatsApp bisnis" field="whatsapp" model="brief.whatsapp" max="40" type="tel" required hint="Gunakan nomor sendiri, diawali 08 atau +62. Nomor akan tampil pada halaman hasil." />
+        <x-builder-field label="WhatsApp bisnis" field="whatsapp" model="brief.whatsapp" max="40" type="tel" hint="Opsional. Gunakan nomor sendiri, diawali 08 atau +62. Kontak tidak ditampilkan jika dikosongkan." />
     </div>
 </section>

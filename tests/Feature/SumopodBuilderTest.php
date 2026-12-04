@@ -52,7 +52,7 @@ class SumopodBuilderTest extends TestCase
         $data = ['name' => 'Sinar Uji', 'description' => 'Pembukuan bulanan.', 'audience' => '', 'type' => 'service', 'goal' => 'consult', 'whatsapp' => '', 'area' => '', 'hours' => '', 'preset' => 'clean', 'theme' => 'dark', 'items' => [['name' => 'Pembukuan', 'price' => 150000, 'description' => 'Pencatatan bulanan.']], 'links' => [], 'po' => ['enabled' => false, 'deadline' => '', 'fulfillment' => '', 'method' => '']];
         Http::fake(['ai.sumopod.com/*' => Http::response($this->response($data))]);
         $this->postJson('/api/website-briefs/import', ['document' => $document])->assertOk()->assertJsonPath('brief.items.0.price', 150000);
-        Http::assertSent(fn ($r) => $r['model'] === 'gemini/gemini-3.5-flash-lite' && json_decode($r['messages'][1]['content'], true)['document'] === $document && $r['max_tokens'] === 4096);
+        Http::assertSent(fn ($r) => $r['model'] === 'gemini/gemini-3.5-flash-lite' && json_decode($r['messages'][1]['content'], true)['document'] === $document && $r['max_tokens'] === 8192);
     }
 
     public function test_invalid_endpoint_cannot_receive_the_key(): void

@@ -27,6 +27,7 @@ export const publishing = {
             this.publication = {id:data.id, edit_token:data.edit_token};
             this.publishedUrl = new URL(`/s/${data.id}`, location.origin).href;
             this.publishStatus = 'Website sudah online. Buka atau salin tautan untuk membagikannya.';
+            this.$nextTick(() => this.$refs.publishedInfo?.scrollIntoView({block:'nearest', behavior:'smooth'}));
             try { localStorage.setItem(KEY, JSON.stringify(this.publication)); }
             catch { this.publishStatus += ' Browser tidak dapat menyimpan akses kelola; jangan tutup tab ini sebelum selesai mengelola publikasi.'; }
         } catch (error) { this.publishStatus = error.name === 'TimeoutError' ? 'Proses melewati batas waktu. Periksa tautan jika sudah tersedia, atau coba lagi.' : error.message; }

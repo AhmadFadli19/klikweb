@@ -27,6 +27,14 @@
 .story-icon-button.is-listening { color: #b91c1c; background: #fef2f2; }
 .story-send { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #2563eb; color: white; font-size: 24px; cursor: pointer; }
 .story-send:disabled, .story-icon-button:disabled { opacity: .45; cursor: default; }
+.story-send.story-create { width: auto; padding: 0 16px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.direct-result-toolbar { flex-wrap: wrap; gap: 12px; }
+.direct-preview-subbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 12px 0; }
+.direct-preview-subbar p { color: #64748b; font-size: 11px; max-width: 280px; }
+@media(max-width:600px) {
+    .story-input-tools .story-icon-button:first-child span { display: none; }
+    .direct-preview-subbar { flex-wrap: wrap; gap: 8px; }
+}
 .story-privacy { font-size: 11px; color: #64748b; margin: 12px 4px; line-height: 1.8; }
 .story-attachment { margin: 12px 12px 0; padding: 10px 14px; background: #f1f5f9; border-radius: 10px; display: flex; gap: 12px; justify-content: space-between; font-size: 13px; }
 .story-attachment details { min-width: 0; flex: 1; }

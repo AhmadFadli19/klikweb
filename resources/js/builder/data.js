@@ -123,8 +123,8 @@ export function validateBrief(b, requirePhone = true) {
         errors.theme = "Pilih warna Terang atau Gelap.";
     if (!["warm", "clean"].includes(b.preset))
         errors.preset = "Pilih desain Hangat atau Rapi.";
-    if (!Array.isArray(b.items) || b.items.length < 1 || b.items.length > 8)
-        errors.items = "Isi 1–8 produk atau layanan.";
+    if (!Array.isArray(b.items) || b.items.length > 8)
+        errors.items = "Maksimal 8 produk atau layanan.";
     else {
         const ids = new Set();
         b.items.forEach((i, index) => {
@@ -419,7 +419,7 @@ export function previewState(brief, copy) {
     const b = clone(brief);
     const incomplete =
         !copy ||
-        !!Object.keys(validateBrief(brief)).length ||
+        !!Object.keys(validateBrief(brief, false)).length ||
         !validEditableCopy(copy);
     b.name = b.name.trim() || "Nama usaha Anda";
     b.description =

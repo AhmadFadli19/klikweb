@@ -1,6 +1,6 @@
 # KlikWeb
 
-Website jasa KlikWeb dan fitur **Buat Website**: cerita usaha/MD/dikte → tinjau informasi → draft AI atau template → preview → edit detail → ekspor HTML atau publikasi gratis `/s/kode-unik`. Stack: Laravel, Blade, Alpine.js, Tailwind CSS, Vite.
+Website jasa KlikWeb dan fitur **Buat Website**: cerita usaha/MD/dikte → website langsung muncul → edit opsional → **Hosting gratis** atau unduh HTML. Publikasi memakai `/s/kode-unik`. Stack: Laravel, Blade, Alpine.js, Tailwind CSS, Vite.
 
 Publikasi menyimpan data website di storage privat server dan menyediakan tautan publik. Domain sendiri belum otomatis. Generasi AI memerlukan konfigurasi server; alur panduan dan template dapat digunakan tanpa key. Penerapan kode di hosting tetap memerlukan pembaruan release.
 

@@ -12,7 +12,7 @@ class PublishedWebsiteController extends Controller
     public function store(PublishWebsiteRequest $request, PublishedSites $sites, DraftSchemaValidator $validator)
     {
         $brief = $request->safe()->except(['copy', 'site_id', 'edit_token']);
-        foreach (['audience', 'area', 'hours'] as $field) {
+        foreach (['audience', 'area', 'hours', 'whatsapp'] as $field) {
             $brief[$field] = (string) ($brief[$field] ?? '');
         }
         $brief['theme'] ??= 'light';

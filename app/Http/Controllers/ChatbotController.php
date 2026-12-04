@@ -18,7 +18,7 @@ class ChatbotController extends Controller
             if (preg_match('/harga|biaya|bayar|paket|tarif|berapa lama|jadwal/u', $message)) {
                 $reply = 'Draft template, unduhan HTML, dan publikasi di alamat klikweb.blog/s/kode-unik tersedia gratis pada versi awal ini. Biaya dan jadwal pengerjaan khusus, domain sendiri, atau kebutuhan tambahan disesuaikan dengan ruang lingkup. Hubungi tim KlikWeb melalui WhatsApp untuk penawaran.';
             } elseif (preg_match('/hosting|terbit|online|publikasi|domain/u', $message)) {
-                $reply = 'Setelah draft siap dan detail wajib lengkap, pilih Terbitkan gratis. Kamu mendapatkan tautan klikweb.blog/s/kode-unik yang bisa dibagikan. Gunakan Perbarui website online setelah mengedit, atau Batalkan publikasi untuk menonaktifkannya. Akses kelola disimpan di browser yang sama. Domain sendiri belum dipasang otomatis; konsultasikan lewat WhatsApp.';
+                $reply = 'Setelah website muncul, periksa isinya lalu pilih Hosting gratis. Kamu mendapatkan tautan klikweb.blog/s/kode-unik yang bisa dibagikan. Kontak yang belum diisi tidak ditampilkan. Gunakan Perbarui website online setelah mengedit, atau Batalkan publikasi untuk menonaktifkannya. Akses kelola disimpan di browser yang sama. Domain sendiri belum dipasang otomatis; konsultasikan lewat WhatsApp.';
             } elseif (preg_match('/portofolio|contoh|karya/u', $message)) {
                 $reply = 'Karya pilihan KlikWeb meliputi Beskabean, Alfian Mahendra & Partners, dan Foundly UPNVJ. Kamu bisa melihat screenshot dan membuka website aslinya dari beranda. Contoh tersebut bukan hasil otomatis builder. Karya lain tersedia di halaman portofolio.';
             } elseif (preg_match('/markdown|\bmd\b|dokumen|prd|upload|unggah|lampir/u', $message)) {
@@ -32,7 +32,7 @@ class ChatbotController extends Controller
             } elseif (preg_match('/simpan|draft|browser|akun/u', $message)) {
                 $reply = 'Draft disimpan di browser yang sama selama tujuh hari sejak perubahan terakhir. Saat ini belum ada akun atau sinkronisasi antarperangkat. Cerita mentah dan lampiran tidak disimpan sebagai riwayat percakapan. Website yang kamu terbitkan disimpan terpisah di server hingga publikasinya dibatalkan.';
             } else {
-                $reply = 'KlikWeb membantu usaha membuat halaman website awal dan menyediakan jasa pengerjaan khusus. Mulai dari Buat Website, ceritakan usaha kamu, lalu jawab informasi yang belum lengkap. Kamu bisa meninjau draft, mengubah tampilannya, mengunduh HTML, dan menerbitkan tautan gratis. Untuk kebutuhan lebih lanjut, hubungi tim lewat WhatsApp.';
+                $reply = 'KlikWeb membantu usaha membuat halaman website awal dan menyediakan jasa pengerjaan khusus. Di Buat Website, kirim cerita atau MD, lalu website langsung ditampilkan. Kamu bisa mengedit detail, mengunduh HTML, atau memilih Hosting gratis untuk menerbitkan tautan. Untuk kebutuhan lebih lanjut, hubungi tim lewat WhatsApp.';
             }
         }
 

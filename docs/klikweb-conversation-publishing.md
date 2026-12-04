@@ -1,12 +1,14 @@
 # Builder percakapan dan publikasi gratis
 
-Versi ini mengganti formulir awal dengan satu kolom cerita. Teks manual dan lampiran Markdown/teks memakai pembaca brief yang sama. Pengguna meninjau ekstraksi sebelum menerapkannya. Informasi wajib yang belum lengkap ditanyakan satu per satu. Tanpa AI, teks singkat menjadi deskripsi yang dikonfirmasi; nama, item, dan kontak ditanyakan tanpa menebak. Formulir lengkap tersedia lewat Edit detail.
+Alur terbaru: kirim cerita/MD/dikte → website langsung muncul → Hosting gratis. Tidak ada langkah konfirmasi ekstraksi atau tanya-jawab wajib. Pengguna memeriksa hasil sebelum menerbitkan; formulir lengkap tersedia lewat Edit detail. Nama yang belum ada memakai placeholder yang diberitahukan, tanpa produk, harga, nomor, atau alamat rekaan.
+
+Dokumen berlabel seperti Laras Studio dan Rona Bakery dibaca langsung di browser tanpa request AI. Pembaca mengenali profil usaha, tabel katalog, katalog per heading produk, harga/satuan, isi paket, judul pembuka, jam operasional, dan ketentuan PO relatif H-1/H-3 sebagai teks. Dokumen lengkap tetap diperiksa batasnya. Cerita bebas memakai satu request AI untuk ekstraksi dengan anggaran keluaran maksimal 8192 token; tidak diikuti request AI kedua untuk copy. Jika AI gagal tetapi informasi lokal cukup, fallback template dijelaskan. Hasil terpotong tidak dipakai sebagai sukses.
 
 Dikte menggunakan SpeechRecognition/webkitSpeechRecognition jika browser mendukung. Bahasa Indonesia, hasil sementara tampil sebagai teks, berhenti saat dikirim/dihapus atau halaman dilepas. Tidak ada kirim otomatis. Mikrofon dan koneksi/dukungan browser memengaruhi ketersediaan; input teks dan MD tetap bisa dipakai. Browser dapat memakai layanan pengenalan suara eksternal. Rekaman tidak diunggah ke server KlikWeb. Izin nyata dan akurasi suara perlu diperiksa di perangkat pengguna; tes otomatis memakai simulasi callback.
 
 ## Publikasi
 
-- POST `/api/published-sites`: menerima brief dan teks draft terstruktur, bukan HTML atau kode arbitrer. Validasi brief sama dengan generator, copy divalidasi ulang. Dibutuhkan detail valid termasuk WhatsApp.
+- POST `/api/published-sites`: menerima brief dan teks draft terstruktur, bukan HTML atau kode arbitrer. Copy divalidasi ulang. WhatsApp dan produk dapat dikosongkan; kontak, katalog, dan kontrol pesanan yang tidak relevan disembunyikan. Nomor yang diisi tetap harus valid.
 - GET `/s/{id}`: halaman publik dengan renderer yang sama seperti preview/ekspor, di dalam iframe sandbox. Tampilan tetap memerlukan JavaScript. Halaman versi awal diberi noindex; domain sendiri dan SEO lanjutan belum termasuk.
 - DELETE `/api/published-sites/{id}`: membatalkan publikasi dengan token kelola yang benar.
 - Update memakai ID dan token yang sama, sehingga URL tidak berubah. Perubahan draft tidak diterbitkan otomatis.
@@ -34,3 +36,5 @@ php artisan optimize:clear
 ```
 
 Jika Git menolak karena file lokal bertabrakan, berhenti dan periksa output; jangan reset atau hapus upload. Setelah pembaruan, cek `/buat-website`, kirim brief uji, terbitkan, buka link dari browser lain, lalu batalkan publikasi uji. Key AI lokal tidak ikut push. Tanpa key di hosting, mode panduan/template tetap tersedia.
+
+Pemeriksaan alur langsung: 48 tes PHP, 21 tes JavaScript, dan pemeriksaan Chrome desktop/HP lolos. Kedua file MD pengguna (Laras dan Rona) menghasilkan preview langsung tanpa request AI. Publikasi tanpa nomor, pembukaan melalui browser pengunjung, pembaruan URL yang sama, serta pembatalan sudah diperiksa secara lokal. Jalur cerita bebas diperiksa dengan respons AI simulasi satu request; tidak diklaim sebagai pengujian provider live untuk dokumen pengguna.

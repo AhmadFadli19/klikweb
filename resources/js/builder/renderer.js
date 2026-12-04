@@ -90,13 +90,26 @@ function landingRuntime(helpers) {
         }),
     );
 }
-export function renderLanding(
+export function renderLanding(brief, copy, options = {}) {
+    const html = renderLandingDocument(brief, copy, options);
+    const noItems = brief.items.length === 0;
+    const noPhone = !normalizePhone(brief.whatsapp);
+    const noContact = noPhone && !brief.area && !brief.hours && !brief.links.length;
+    const optionalStyles = [
+        noItems ? '#catalog, a[href="#catalog"] { display:none !important }' : '',
+        noPhone ? '.order, .quantity, #contact .details > div:last-child { display:none !important }' : '',
+        noContact ? '#contact, a[href="#contact"] { display:none !important }' : '',
+    ].join('\n');
+    return html.replace('</style>', `${optionalStyles}</style>`);
+}
+
+function renderLandingDocument(
     brief,
     copy,
     { preview = false, example = false, incomplete = false } = {},
 ) {
     if (
-        Object.keys(validateBrief(brief, !(example || (preview && incomplete))))
+        Object.keys(validateBrief(brief, false))
             .length ||
         !validEditableCopy(copy)
     )

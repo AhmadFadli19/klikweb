@@ -6,7 +6,11 @@ class PublishWebsiteRequest extends GenerateWebsiteRequest
 {
     public function rules(): array
     {
-        return parent::rules() + [
+        $rules = parent::rules();
+        $rules['whatsapp'] = ['nullable', 'string', 'regex:/^628[0-9]{7,11}$/D'];
+        $rules['items'] = ['present', 'array', 'max:8'];
+
+        return $rules + [
             'copy' => ['required', 'array:hero,about'],
             'copy.hero' => ['required', 'array:headline,description'],
             'copy.hero.headline' => ['required', 'string', 'max:90'],

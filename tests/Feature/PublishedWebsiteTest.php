@@ -44,15 +44,25 @@ class PublishedWebsiteTest extends TestCase
         $this->get('/s/'.$created['id'])->assertNotFound();
     }
 
-    public function test_publish_rejects_arbitrary_code_invalid_copy_and_missing_contact(): void
+    public function test_publish_rejects_arbitrary_code_and_invalid_contact(): void
     {
         $payload = $this->payload();
         $payload['copy']['hero']['headline'] = '<script>alert(1)</script>';
         $this->postJson('/api/published-sites', $payload)->assertUnprocessable();
         $payload = $this->payload();
-        $payload['whatsapp'] = '';
+        $payload['whatsapp'] = 'not-a-number';
         $this->postJson('/api/published-sites', $payload)->assertUnprocessable();
         $this->get('/s/not-a-site')->assertNotFound();
+    }
+
+    public function test_a_basic_website_can_be_published_without_inventing_contact_or_products(): void
+    {
+        $payload = $this->payload();
+        $payload['whatsapp'] = '';
+        $payload['items'] = [];
+        $site = $this->postJson('/api/published-sites', $payload)->assertOk()->json();
+        $this->get('/s/'.$site['id'])->assertOk()->assertSee('Usaha Contoh')->assertDontSee('wa.me');
+        $this->deleteJson('/api/published-sites/'.$site['id'], ['edit_token' => $site['edit_token']])->assertOk();
     }
 
     public function test_help_is_product_scoped_and_does_not_call_a_general_model(): void

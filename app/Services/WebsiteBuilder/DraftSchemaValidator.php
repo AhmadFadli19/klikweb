@@ -27,7 +27,7 @@ class DraftSchemaValidator
             'copy.hero.description' => ['required', 'string', 'max:280', $plain],
             'copy.about' => ['required', 'array:text'],
             'copy.about.text' => ['present', 'string', 'max:600', $plain],
-            'copy.items' => ['required', 'array', 'size:'.count($itemIds)],
+            'copy.items' => ['present', 'array', 'size:'.count($itemIds)],
             'copy.items.*' => ['required', 'array:id,description'],
             'copy.items.*.id' => ['required', 'string', 'distinct:strict', Rule::in($itemIds)],
             'copy.items.*.description' => ['present', 'string', 'max:180', $plain],
