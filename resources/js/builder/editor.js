@@ -285,7 +285,7 @@ export default function websiteBuilder() {
                         "X-CSRF-TOKEN": this.options.csrf,
                     },
                     body: JSON.stringify({ document: this.documentText }),
-                    signal: AbortSignal.timeout(35000),
+                    signal: AbortSignal.timeout(75000),
                 });
                 const data = await response.json();
                 if (!response.ok)
@@ -397,7 +397,7 @@ export default function websiteBuilder() {
                         "X-CSRF-TOKEN": this.options.csrf,
                     },
                     body: JSON.stringify(submitted),
-                    signal: AbortSignal.timeout(35000),
+                    signal: AbortSignal.timeout(75000),
                 });
                 let data;
                 try {

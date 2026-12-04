@@ -10,6 +10,6 @@ return [
     'endpoint' => env('WEBSITE_BUILDER_ENDPOINT', $provider === 'sumopod' ? 'https://ai.sumopod.com/v1/chat/completions' : 'https://generativelanguage.googleapis.com/v1beta/interactions'),
     'thinking_level' => env('WEBSITE_BUILDER_THINKING_LEVEL'),
     'connect_timeout' => (int) env('WEBSITE_BUILDER_CONNECT_TIMEOUT', 10),
-    'timeout' => (int) env('WEBSITE_BUILDER_TIMEOUT', 25),
+    'timeout' => (int) env('WEBSITE_BUILDER_TIMEOUT', 60),
     'max_tokens' => (int) env('WEBSITE_BUILDER_MAX_TOKENS', 2048),
 ];

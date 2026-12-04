@@ -39,7 +39,7 @@ class StructuredDocumentClient
         try {
             $input = json_encode($content, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
             $tokens = max(512, min(4096, $maxTokens ?? config('website-builder.max_tokens')));
-            $request = Http::acceptJson()->connectTimeout(max(1, min(15, config('website-builder.connect_timeout', 10))))->timeout(max(1, min(30, config('website-builder.timeout'))))
+            $request = Http::acceptJson()->connectTimeout(max(1, min(15, config('website-builder.connect_timeout', 10))))->timeout(max(1, min(60, config('website-builder.timeout', 60))))
                 ->withOptions(['allow_redirects' => false]);
             if ($provider === 'sumopod') {
                 $response = $request->withToken(config('website-builder.key'))->post($endpoint, [

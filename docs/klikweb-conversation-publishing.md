@@ -20,6 +20,8 @@ Widget Tanya KlikWeb tersedia di beranda dan builder. Endpoint `/api/chat` menja
 
 ## Deployment Hostinger
 
+Pembacaan MD dan generasi memakai timeout server maksimal 60 detik serta batas browser 75 detik. Pada hosting yang masih menetapkan `WEBSITE_BUILDER_TIMEOUT=25`, ubah nilainya menjadi 60 dan bersihkan cache konfigurasi. Ini memberi waktu lebih untuk keluaran terstruktur; koneksi/model yang benar pada pesan pendek belum membuktikan dokumen panjang selesai dalam batas waktu.
+
 Build CSS/JS dilacak Git. Tidak ada dependency atau migrasi baru pada perubahan ini. Update kode dan build bersama-sama, lalu bersihkan cache Laravel. Direktori storage/framework serta storage/app harus dapat ditulis oleh PHP. Backup `storage/app/klikweb-sites` bersama database dan environment; Git tidak menyimpan publikasi pengguna. Jika memakai beberapa server, storage perlu dibagikan.
 
 Untuk repo hosting yang sedang detached HEAD:
