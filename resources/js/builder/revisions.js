@@ -8,6 +8,14 @@ export function localRevision(message, brief, copy) {
     if (/\bjangan\b/i.test(text)) return null;
     if (/\b(?:dan|serta)\b.*\b(?:ubah|ganti|harga|judul|tema|nama|deskripsi)\b/i.test(text)) return null;
     const contentCommand = /\b(harga|produk|layanan|nama|judul|deskripsi)\b/i.test(text);
+    if(!contentCommand) {
+        const palette=text.match(/(?:palet|palet warna|palette|warna)\s+(?:jadi\s+|ke\s+)?(terracotta|clay|forest|ocean|indigo|rose|slate)\b/i);
+        const accent=text.match(/(?:warna utama|aksen|accent)\s+(?:jadi\s+|ke\s+)?(#[a-f0-9]{6})\b/i);
+        const template=text.match(/(?:template|desain)\s+(?:jadi\s+|ke\s+)?(editorial|hangat|studio|profesional|impact|modern|tegas)\b/i);
+        if(palette){result.brief.palette=palette[1].toLowerCase()==='terracotta'?'clay':palette[1].toLowerCase();result.brief.accent='';result.reply='Palet warna sudah diterapkan ke seluruh website dengan teks dan tombol yang tetap terbaca.';result.changes.push('palette');}
+        if(accent){result.brief.accent=accent[1];result.reply='Warna utama sudah diperbarui. Warna teks tombol disesuaikan otomatis agar tetap terbaca.';result.changes.push('accent');}
+        if(template){result.brief.preset=/impact|modern|tegas/i.test(template[1])?'bold':/studio|profesional/i.test(template[1])?'clean':'warm';result.reply='Template sudah diperbarui. Data usaha, produk, dan harga tetap dipertahankan.';result.changes.push('preset');}
+    }
     const themes = text.match(/\b(gelap|terang|dark|light)\b/gi) || [];
     if (!contentCommand && themes.length === 1 && /ubah|ganti|pakai|buat|jadi|tema|tampilan/i.test(text)) {
         result.brief.theme = /gelap|dark/i.test(themes[0]) ? 'dark' : 'light';
@@ -55,6 +63,7 @@ export const revisions = {
         this.$nextTick(() => { const log=this.$refs.chatScroll; if(log) log.scrollTop=log.scrollHeight; });
     },
     applyChatRevision(result) {
+        if (result?.brief && !result.brief.media) result.brief.media=clone(this.brief.media||{logo:'',hero:'',heroAlt:''});
         if (!result || !validEditableCopy(result.copy) || Object.keys(validateBrief(result.brief,false)).length) throw new Error('Hasil revisi belum valid. Draft sebelumnya tetap ada.');
         this.brief=clone(result.brief);
         this.copy=clone(result.copy);
@@ -72,7 +81,9 @@ export const revisions = {
             const local=localRevision(message,this.brief,this.copy);
             if(local) { this.applyChatRevision(local); return; }
             if(!this.options.aiAvailable) { this.say('AI revisi belum aktif di server. Kamu tetap bisa meminta: “ubah judul jadi …”, “ubah harga Desain Logo jadi 500 ribu”, atau “buat tampilannya gelap”.'); return; }
-            const response=await fetch(this.options.revisionEndpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':this.options.csrf},body:JSON.stringify({message,current:{...clone(this.brief),copy:clone(this.copy)},history:this.conversationMessages.slice(0,-1).slice(-6).map(entry=>({role:entry.role,text:entry.text.slice(0,1000)}))}),signal:AbortSignal.timeout(75000)});
+            const current={...clone(this.brief),copy:clone(this.copy)};
+            delete current.media;
+            const response=await fetch(this.options.revisionEndpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json','X-CSRF-TOKEN':this.options.csrf},body:JSON.stringify({message,current,history:this.conversationMessages.slice(0,-1).slice(-6).map(entry=>({role:entry.role,text:entry.text.slice(0,1000)}))}),signal:AbortSignal.timeout(75000)});
             const data=await response.json();
             if(!response.ok) throw new Error(data.message||'Revisi belum berhasil. Website sebelumnya tetap ada.');
             this.applyChatRevision(data);

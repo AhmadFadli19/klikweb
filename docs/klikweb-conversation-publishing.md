@@ -1,5 +1,11 @@
 # Builder percakapan dan publikasi gratis
 
+## Desainer visual (chat-v5)
+
+Kartu draft menyediakan **Desain & gambar**: tiga template, enam palet, warna utama kustom, mode terang/gelap, jarak, sudut, teks tombol, serta unggah logo dan foto utama. AI berperan sebagai web designer dengan parameter yang didukung dan tanpa membuat fakta bisnis. Pengaturan tampil langsung; gambar ikut ke hosting dan HTML, tanpa diteruskan ke model. Rincian parameter, format MD, dan batas gambar ada di [klikweb-designer.md](klikweb-designer.md).
+
+Verifikasi rilis: 54 tes PHP (254 assertion), 31 tes JavaScript, serta Chrome desktop/HP. Browser memeriksa optimasi unggahan, gambar termuat di preview dan halaman pengunjung, perubahan palet/template, HTML mandiri, revisi tanpa kehilangan gambar, pemulihan draft, publikasi/pembaruan, serta chat baru dengan URL terpisah dan pembatalan situs uji. Revisi kompleks menggunakan respons model simulasi; pengujian ini tidak mengklaim pengujian live provider AI baru.
+
 ## Studio chat terbaru (chat-v4)
 
 Perbaikan reset: Mulai ulang melepas publikasi aktif dari chat baru dan mengosongkan URL/status, tanpa menghapus website lama. Kemampuan kelola publikasi disimpan dalam daftar lokal Website saya. Pembuatan dari MD baru (termasuk tempel Markdown) membuat publikasi baru; revisi percakapan tetap memperbarui situs aktif yang sama. Website lama dapat dibuka dan dinonaktifkan dari Website saya. Dokumen/pesan panjang tampil ringkas dengan pilihan membuka isi, dan kartu draft diperkecil agar chat tetap terbaca.

@@ -56,7 +56,12 @@ class WebsiteBuilderController extends Controller
         $current = $input['current'];
         $current['whatsapp'] = $planner->phone((string) ($current['whatsapp'] ?? ''));
         $current = Validator::make($current, (new PublishWebsiteRequest)->rules())->validate();
-        unset($current['site_id'], $current['edit_token']);
+        unset($current['site_id'], $current['edit_token'], $current['media']);
+        foreach (['accent', 'cta'] as $field) {
+            if (array_key_exists($field, $current)) {
+                $current[$field] = (string) $current[$field];
+            }
+        }
         foreach (['audience', 'area', 'hours', 'whatsapp'] as $field) {
             $current[$field] = (string) ($current[$field] ?? '');
         }

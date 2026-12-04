@@ -34,7 +34,7 @@ export const conversation = {
     },
     removeAttachment() { this.attachmentText = ''; this.attachmentName = ''; },
     async submitStory() {
-        if (this.busy || this.importBusy || this.publishBusy) return;
+        if (this.busy || this.importBusy || this.publishBusy || this.mediaBusy) return;
         this.dictation.stop();
         const text = this.chatText.trim();
         const source = [this.attachmentText, text].filter(Boolean).join('\n\n');

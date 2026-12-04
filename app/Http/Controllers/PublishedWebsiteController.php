@@ -16,6 +16,16 @@ class PublishedWebsiteController extends Controller
             $brief[$field] = (string) ($brief[$field] ?? '');
         }
         $brief['theme'] ??= 'light';
+        foreach (['accent', 'cta'] as $field) {
+            if (array_key_exists($field, $brief)) {
+                $brief[$field] = (string) $brief[$field];
+            }
+        }
+        if (isset($brief['media'])) {
+            foreach (['logo', 'hero', 'heroAlt'] as $field) {
+                $brief['media'][$field] = (string) ($brief['media'][$field] ?? '');
+            }
+        }
         foreach ($brief['items'] as &$item) {
             $item['description'] = (string) ($item['description'] ?? '');
             $item['price'] = isset($item['price']) ? (int) $item['price'] : null;

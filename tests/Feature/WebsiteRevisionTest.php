@@ -57,8 +57,10 @@ class WebsiteRevisionTest extends TestCase
     {
         $current = $this->current();
         $current['edit_token'] = str_repeat('a', 64);
+        $current['media'] = ['hero' => 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='];
         $this->fake([]);
         $this->postJson('/api/website-revisions', ['message' => 'Jelaskan websitenya.', 'current' => $current])->assertOk()->assertJsonMissingPath('brief.edit_token');
         Http::assertSent(fn ($request) => ! str_contains($request['messages'][1]['content'], str_repeat('a', 64)) && ! str_contains($request['messages'][1]['content'], 'test-key'));
+        Http::assertSent(fn ($request) => ! str_contains($request['messages'][1]['content'], 'data:image'));
     }
 }

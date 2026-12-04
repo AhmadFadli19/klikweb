@@ -27,6 +27,9 @@ export function readDirectDocument(raw) {
     const result = readLabelledDocument(raw);
     const patch = result.patch;
     const values = fields(raw);
+    if(values['warna utama']) {const accent=values['warna utama'].match(/#[a-f0-9]{6}/i);if(accent)patch.accent=accent[0];}
+    const palette=(values['palet warna']||values.palette||'').toLowerCase();
+    if(['clay','forest','ocean','indigo','rose','slate','auto'].includes(palette))patch.palette=palette;
     if (/belum diisi|belum tersedia/i.test(values['whatsapp bisnis'] || '')) {
         result.notices = result.notices.filter(notice => !notice.startsWith('Bagian whatsapp bisnis'));
     }
@@ -74,6 +77,7 @@ export function readDirectDocument(raw) {
 export function makeImmediateDraft(rawPatch, hints = {}) {
     const prepared = prepareImport(rawPatch);
     const brief = Object.assign(emptyBrief(), { items: [] }, prepared.patch);
+    if(brief.type==='service'&&!rawPatch.preset)brief.preset='clean';
     const notices = [...prepared.notices];
     if (!brief.name.trim()) { brief.name = 'Usaha Kamu'; notices.push('Nama sementara digunakan. Ganti nama usaha melalui Edit detail.'); }
     if (!brief.description.trim()) { brief.description = 'Informasi usaha belum ditambahkan. Lengkapi melalui Edit detail.'; notices.push('Deskripsi usaha masih berupa placeholder.'); }

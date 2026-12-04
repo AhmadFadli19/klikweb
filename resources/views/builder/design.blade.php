@@ -5,6 +5,7 @@
             <label class="preset warm-preset" :class="{'selected':brief.preset==='warm'}"><input type="radio" name="preset" value="warm" x-model="brief.preset"><span class="preset-sample">Aa<span>Menu pilihan.</span></span><strong>Hangat</strong><small>Judul serif, katalog dua kolom.</small></label>
             <label class="preset clean-preset" :class="{'selected':brief.preset==='clean'}"><input type="radio" name="preset" value="clean" x-model="brief.preset"><span class="preset-sample">Aa<span>Solusi Anda.</span></span><strong>Rapi</strong><small>Judul tegas, layanan berurutan.</small></label>
         </div></fieldset>
+        <button type="button" class="text-button" @click="openDesigner">Buka 3 template, palet warna & unggah gambar ↗</button>
         <fieldset class="theme-options"><legend class="field-heading">Warna tampilan</legend><p class="field-hint">Berlaku untuk seluruh halaman dan HTML unduhan.</p><div class="theme-choices">
             <label class="theme-choice" :class="{'selected':brief.theme==='light'}"><input type="radio" name="theme" value="light" x-model="brief.theme"><span class="theme-swatch light-swatch" aria-hidden="true">Aa</span><span><strong>Terang</strong><small>Latar cerah, teks gelap.</small></span></label>
             <label class="theme-choice" :class="{'selected':brief.theme==='dark'}"><input type="radio" name="theme" value="dark" x-model="brief.theme"><span class="theme-swatch dark-swatch" aria-hidden="true">Aa</span><span><strong>Gelap</strong><small>Latar gelap, teks terang.</small></span></label>

@@ -100,6 +100,8 @@ export function readLabelledDocument(raw) {
             200,
         ],
         ["hours", ["jam operasional", "operating hours"], 200],
+        ["cta", ["teks tombol utama", "cta"], 60],
+        ["accent", ["warna utama", "accent"], 7],
     ]) {
         const v = value(aliases);
         if ([...v].length > max)
@@ -136,13 +138,16 @@ export function readLabelledDocument(raw) {
         [
             "preset",
             ["desain", "pilihan desain"],
-            { hangat: "warm", warm: "warm", rapi: "clean", clean: "clean" },
+            { hangat: "warm", warm: "warm", 'editorial hangat':'warm', rapi: "clean", clean: "clean", 'studio profesional':'clean', tegas:'bold', modern:'bold', impact:'bold', bold:'bold', 'impact modern':'bold' },
         ],
         [
             "theme",
             ["warna", "warna tampilan", "theme"],
             { gelap: "dark", dark: "dark", terang: "light", light: "light" },
         ],
+        ['palette',['palet warna','palette'],{auto:'auto',terracotta:'clay',clay:'clay',forest:'forest',ocean:'ocean',indigo:'indigo',rose:'rose',slate:'slate'}],
+        ['density',['jarak elemen','density'],{lega:'comfortable',comfortable:'comfortable',ringkas:'compact',compact:'compact'}],
+        ['radius',['sudut elemen','radius'],{halus:'soft',soft:'soft',tegas:'square',square:'square'}],
     ]) {
         const v = normal(value(aliases));
         if (mapping[v]) patch[key] = mapping[v];
@@ -235,8 +240,11 @@ export function prepareImport(patch) {
     for (const [key, allowed] of Object.entries({
         type: ["product", "service"],
         goal: ["order", "consult"],
-        preset: ["warm", "clean"],
+        preset: ["warm", "clean", "bold"],
         theme: ["light", "dark"],
+        palette: ['auto','clay','forest','ocean','indigo','rose','slate'],
+        density: ['comfortable','compact'],
+        radius: ['soft','square'],
     })) {
         if (patch[key] === undefined || patch[key] === "") continue;
         if (!allowed.includes(patch[key]))
@@ -246,6 +254,7 @@ export function prepareImport(patch) {
         result[key] = patch[key];
     }
     if (patch.items?.length) {
+        // Media is never accepted from AI document extraction.
         if (!Array.isArray(patch.items) || patch.items.length > 8)
             throw new Error("Maksimal 8 produk atau layanan.");
         result.items = patch.items.map((i) => {
@@ -271,6 +280,11 @@ export function prepareImport(patch) {
                 description: i.description,
             };
         });
+    }
+    for(const [key,max] of [['cta',60],['accent',7]]) {
+        if(patch[key]===undefined||patch[key]==='')continue;
+        if(typeof patch[key]!=='string'||patch[key].length>max||(key==='accent'&&!/^#[a-f0-9]{6}$/i.test(patch[key])))throw new Error('Parameter warna atau teks tombol tidak valid.');
+        result[key]=patch[key];
     }
     if (patch.links?.length) {
         if (!Array.isArray(patch.links) || patch.links.length > 3)

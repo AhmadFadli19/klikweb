@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Services\WebsiteBuilder\DesignRules;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -57,8 +58,8 @@ class GenerateWebsiteRequest extends FormRequest
                 }
             }],
             'theme' => ['sometimes', Rule::in(['light', 'dark'])],
-            'preset' => ['required', Rule::in(['warm', 'clean'])],
-        ];
+            'preset' => ['required', Rule::in(['warm', 'clean', 'bold'])],
+        ] + DesignRules::rules();
     }
 
     public function messages(): array

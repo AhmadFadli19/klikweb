@@ -1,3 +1,4 @@
+import {visualErrors} from './visuals.js';
 export const SCHEMA_VERSION = 1;
 export const STORAGE_KEY = "klikweb.website-draft.v1";
 export const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
@@ -28,6 +29,8 @@ export function emptyBrief() {
         links: [],
         preset: "warm",
         theme: "light",
+        visualVersion: 1, palette: 'auto', accent: '', density: 'comfortable', radius: 'soft', cta: '',
+        media: {logo:'',hero:'',heroAlt:''},
     };
 }
 export function exampleBrief() {
@@ -59,6 +62,8 @@ export function exampleBrief() {
         links: [],
         preset: "warm",
         theme: "light",
+        visualVersion: 1, palette: 'auto', accent: '', density: 'comfortable', radius: 'soft', cta: '',
+        media: {logo:'',hero:'',heroAlt:''},
     };
 }
 export function templateCopy(brief) {
@@ -126,8 +131,8 @@ export function validateBrief(b, requirePhone = true) {
             "Isi nomor WhatsApp Indonesia yang valid, diawali 08 atau +62.";
     if (!["light", "dark"].includes(b.theme ?? "light"))
         errors.theme = "Pilih warna Terang atau Gelap.";
-    if (!["warm", "clean"].includes(b.preset))
-        errors.preset = "Pilih desain Hangat atau Rapi.";
+    if (!["warm", "clean", "bold"].includes(b.preset))
+        errors.preset = "Pilih Editorial Hangat, Studio Profesional, atau Impact Modern.";
     if (!Array.isArray(b.items) || b.items.length > 8)
         errors.items = "Maksimal 8 produk atau layanan.";
     else {
@@ -192,7 +197,7 @@ export function validateBrief(b, requirePhone = true) {
                 errors[`links.${index}.url`] =
                     "Gunakan URL HTTPS tanpa kredensial.";
         });
-    return errors;
+    return {...errors,...visualErrors(b)};
 }
 function exactKeys(value, keys) {
     return (
@@ -261,6 +266,11 @@ export function restoreEnvelope(raw, now = Date.now()) {
         );
     // Migrate drafts created before the color choice existed.
     if (s.brief && s.brief.theme === undefined) s.brief.theme = "light";
+    if (s.brief) {
+        const defaults=emptyBrief();
+        for(const key of ['visualVersion','palette','accent','density','radius','cta','media']) if(s.brief[key]===undefined)s.brief[key]=clone(defaults[key]);
+        if(Object.keys(visualErrors(s.brief)).length)throw new Error('Pengaturan desain draft tidak valid. Hapus draft untuk mulai ulang.');
+    }
     if (s.autoHeadline !== undefined && typeof s.autoHeadline !== "boolean")
         throw new Error("Pengaturan judul draft tidak valid.");
     // Incomplete briefs may be saved, but must never be rendered before full validation.
@@ -272,7 +282,7 @@ export function restoreEnvelope(raw, now = Date.now()) {
         !Array.isArray(s.brief.links) ||
         s.brief.links.length > 3 ||
         !s.brief.po ||
-        !["warm", "clean"].includes(s.brief.preset) ||
+        !["warm", "clean", "bold"].includes(s.brief.preset) ||
         !["light", "dark"].includes(s.brief.theme)
     )
         throw new Error(

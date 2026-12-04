@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\LimitWebsiteDrafts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -73,5 +75,23 @@ class PublishedWebsiteTest extends TestCase
         $answer = $this->postJson('/api/chat', ['message' => 'Bagaimana hosting gratis KlikWeb?'])->assertOk()->json('reply');
         $this->assertStringContainsString('klikweb.blog/s/kode-unik', $answer);
         $this->postJson('/api/chat', ['message' => '<script>alert(1)</script>'])->assertOk()->assertDontSee('<script>', false);
+    }
+
+    public function test_publication_preserves_design_and_real_raster_images(): void
+    {
+        $png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
+        $payload = $this->payload() + ['visualVersion' => 1, 'palette' => 'forest', 'accent' => '#777777', 'density' => 'compact', 'radius' => 'square', 'cta' => 'Lihat produk', 'media' => ['logo' => $png, 'hero' => $png, 'heroAlt' => 'Produk usaha']];
+        $payload['preset'] = 'bold';
+        $site = $this->postJson('/api/published-sites', $payload)->assertOk()->json();
+        $this->get('/s/'.$site['id'])->assertOk()->assertSee($png, false)->assertSee('forest')->assertDontSee('@vite', false)->assertDontSee($site['edit_token']);
+    }
+
+    public function test_publication_rejects_disguised_or_oversized_images_and_css_injection(): void
+    {
+        $this->withoutMiddleware([LimitWebsiteDrafts::class, ThrottleRequests::class]);
+        foreach (['data:image/svg+xml;base64,'.base64_encode('<svg/>'), 'data:image/png;base64,'.base64_encode('<script>alert(1)</script>'), 'data:image/png;base64,'.str_repeat('A', 180000), 'https://example.com/logo.png'] as $image) {
+            $this->postJson('/api/published-sites', $this->payload() + ['media' => ['logo' => $image]])->assertUnprocessable()->assertJsonValidationErrors('media.logo');
+        }
+        $this->postJson('/api/published-sites', $this->payload() + ['accent' => '#fff;background:red'])->assertUnprocessable()->assertJsonValidationErrors('accent');
     }
 }

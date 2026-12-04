@@ -26,11 +26,13 @@ import { renderLanding } from "./renderer.js";
 import { conversation } from './conversation.js';
 import { publishing } from './publishing.js';
 import { revisions, sanitizeConversation } from './revisions.js';
+import {designer} from './designer.js';
 export default function websiteBuilder() {
     return {
         ...conversation,
         ...publishing,
         ...revisions,
+        ...designer,
         brief: emptyBrief(),
         copy: null,
         autoHeadline: true,
@@ -105,7 +107,12 @@ export default function websiteBuilder() {
                 )
                     return;
                 const brief = this.ready ? this.brief : this.displayBrief;
-                if (event.data.type === "klikweb:order") {
+                if (event.data.type === 'klikweb:contact' && this.ready) {
+                    this.message=`Halo ${brief.name}, saya ingin menanyakan informasi lebih lanjut mengenai usaha Anda.`;
+                    this.orderUrl=whatsappUrl(brief,this.message);
+                    this.externalUrl='';
+                    if(this.orderUrl)this.openOrder();
+                } else if (event.data.type === "klikweb:order") {
                     const quantities = {};
                     for (const item of brief.items) {
                         const q = event.data.quantities?.[item.id];
@@ -388,10 +395,11 @@ export default function websiteBuilder() {
             }
         },
         async generate() {
-            if (this.busy || !this.validate()) return;
+            if (this.busy || this.mediaBusy || !this.validate()) return;
             this.busy = true;
             this.status = "Sedang menyusun teks draft…";
             const submitted = clone(this.brief);
+            const {media, ...textBrief} = submitted;
             try {
                 const response = await fetch(this.options.endpoint, {
                     method: "POST",
@@ -401,7 +409,7 @@ export default function websiteBuilder() {
                         Accept: "application/json",
                         "X-CSRF-TOKEN": this.options.csrf,
                     },
-                    body: JSON.stringify(submitted),
+                    body: JSON.stringify(textBrief),
                     signal: AbortSignal.timeout(75000),
                 });
                 let data;
@@ -564,6 +572,7 @@ export default function websiteBuilder() {
         },
         get ready() {
             return (
+                !this.mediaBusy &&
                 !!this.copy &&
                 !Object.keys(validateBrief(this.brief, false)).length &&
                 validEditableCopy(this.copy)

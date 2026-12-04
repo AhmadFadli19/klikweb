@@ -21,7 +21,7 @@ try {
     await page.waitForFunction(()=>window.Alpine&&Alpine.$data(document.body).dictation);
     await send('halo');
     assert.equal(await page.locator('.studio-artifact').isVisible(),false);
-    await page.locator('input[type=file]').setInputFiles(fileURLToPath(new URL('../../docs/brief-uji-laras-studio.md',import.meta.url)));
+    await page.getByLabel('Pilih dokumen cerita usaha',{exact:true}).setInputFiles(fileURLToPath(new URL('../../docs/brief-uji-laras-studio.md',import.meta.url)));
     await page.getByRole('button',{name:'Kirim pesan',exact:true}).click();
     await page.waitForFunction(()=>Alpine.$data(document.body).ready&&Alpine.$data(document.body).brief.name==='Laras Studio');
     await page.locator('.studio-artifact').waitFor({state:'visible'});
@@ -33,12 +33,49 @@ try {
     assert.equal((await data()).copy.hero.headline,'Desain untuk langkah pertamamu');
     await send('Ubah harga Desain Logo jadi 500 ribu');
     assert.deepEqual((await data()).brief.items.map(item=>item.price),[500000,250000,300000]);
+    await page.getByRole('button',{name:'Desain & gambar',exact:true}).first().click();
+    await page.locator('.designer-panel').waitFor({state:'visible'});
+    const designer=page.locator('.designer-panel');
+    const image=await page.evaluate(()=>{const canvas=document.createElement('canvas');canvas.width=900;canvas.height=600;const ctx=canvas.getContext('2d');ctx.fillStyle='#194d5b';ctx.fillRect(0,0,900,600);ctx.fillStyle='#f8ead3';ctx.font='100px sans-serif';ctx.fillText('Laras Studio',100,300);return canvas.toDataURL('image/png').split(',')[1];});
+    for(const label of ['Unggah logo usaha','Unggah foto utama']){
+        await page.getByLabel(label,{exact:true}).setInputFiles({name:'studio.png',mimeType:'image/png',buffer:Buffer.from(image,'base64')});
+        await page.waitForFunction(()=>!Alpine.$data(document.body).mediaBusy);
+    }
+    await designer.getByLabel('Deskripsi foto',{exact:true}).fill('Ilustrasi pengujian Laras Studio');
+    const designFrame=page.frameLocator('iframe[title="Preview landing page usaha"]');
+    await designFrame.locator('.brand-logo').waitFor();await designFrame.locator('.design-photo img').waitFor();
+    for(const name of ['Editorial Hangat','Studio Profesional','Impact Modern']){
+        await designer.getByRole('button',{name:new RegExp(name)}).click();
+        await page.waitForFunction(()=>!Alpine.$data(document.body).previewError);
+    }
+    await designer.getByRole('button',{name:'Forest',exact:true}).click();
+    await designer.getByRole('button',{name:'Gelap',exact:true}).click();
+    await designer.getByLabel('Warna utama kustom',{exact:true}).fill('#777777');
+    await designer.getByLabel('Jarak elemen',{exact:true}).selectOption('compact');
+    await designer.getByLabel('Sudut elemen',{exact:true}).selectOption('square');
+    await designer.getByLabel('Teks tombol utama',{exact:true}).fill('Jelajahi jasa kami');
+    await page.waitForFunction(()=>Alpine.$data(document.body).previewHtml.includes('--accent:#777777')&&Alpine.$data(document.body).previewHtml.includes('Jelajahi jasa kami'));
+    assert.equal(await designFrame.locator('.brand-logo').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+    assert.equal(await designFrame.locator('.design-photo img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
+    await page.screenshot({path:join(artifacts,'designer-desktop.png')});
+    for(const width of [390,1440]){
+        await page.setViewportSize({width,height:1000});
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        assert.equal(await designFrame.locator('html').evaluate(el=>el.scrollWidth<=innerWidth+1),true);
+        assert.equal(await page.locator('.studio-preview-dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+    }
+    const downloadEvent=page.waitForEvent('download');
+    await page.locator('.studio-preview-header').getByRole('button',{name:'Unduh HTML ↓',exact:true}).click();
+    const downloaded=await downloadEvent;const exported=await readFile(await downloaded.path(),'utf8');
+    assert.ok(exported.includes('data:image/png;base64,'));assert.ok(exported.includes('data:image/webp;base64,'));assert.ok(exported.includes('Jelajahi jasa kami'));
+    await page.getByRole('button',{name:'Tutup preview',exact:true}).click();
     let planned=0;
     await page.route('**/api/website-revisions',async route=>{
         const input=route.request().postDataJSON();
         assert.equal(input.current.name,'Laras Baru');
         assert.equal(input.current.items[0].price,500000);
         assert.ok(input.history.length);
+        assert.equal(input.current.media,undefined);
         planned++;
         const current=input.current;const copy=current.copy;delete current.copy;
         current.area='Jakarta';
@@ -46,6 +83,8 @@ try {
     });
     await send('Tolong pindahkan area layanan ke Jakarta tanpa mengubah harga dan judul.');
     assert.equal(planned,1);assert.equal((await data()).brief.area,'Jakarta');
+    assert.ok((await data()).brief.media.logo.startsWith('data:image/png;base64,'));
+    assert.equal((await data()).brief.palette,'forest');
     const before=await data();
     await page.unroute('**/api/website-revisions');
     await page.route('**/api/website-revisions',route=>route.fulfill({status:502,json:{message:'Revisi belum tersedia. Draft sebelumnya tetap ada.'}}));
@@ -64,8 +103,11 @@ try {
     await page.getByRole('button',{name:'Hosting gratis ↗',exact:true}).click();
     await page.waitForFunction(()=>Alpine.$data(document.body).publishedUrl);
     const publicUrl=(await data()).url;
-    visitor=await browser.newPage();await visitor.goto(publicUrl);
+    visitor=await browser.newPage();visitor.setDefaultTimeout(15000);visitor.on('pageerror',error=>errors.push(error.message));await visitor.goto(publicUrl);
     await visitor.frameLocator('iframe').locator('h1').filter({hasText:'Desain untuk langkah pertamamu'}).waitFor();
+    await visitor.frameLocator('iframe').locator('.brand-logo').waitFor();
+    await visitor.frameLocator('iframe').locator('.design-photo img').waitFor();
+    assert.equal(await visitor.frameLocator('iframe').locator('.design-photo img').evaluate(img=>img.complete&&img.naturalWidth>0),true);
     await send('Ubah judul jadi Desain yang tumbuh bersamamu');
     await visitor.reload();await visitor.frameLocator('iframe').locator('h1').filter({hasText:'Desain untuk langkah pertamamu'}).waitFor();
     await page.getByRole('button',{name:'Perbarui website online',exact:true}).click();
@@ -121,6 +163,11 @@ try {
     assert.deepEqual(errors,[]);
     console.log('PASS chat/revisions/history/preview/hosting; new chat + pasted MD creates a separate URL and preserves previous site; both sites revoke through their own controls; desktop/mobile.');
 } catch(error) {
+    console.log({browserErrors:errors});
+    if(visitor){
+        const site=await visitor.evaluate(()=>document.body.dataset.site?JSON.parse(document.body.dataset.site):null).catch(()=>null);
+        if(site){const {validateBrief,validEditableCopy}=await import('../../resources/js/builder/data.js');console.log({publicValidation:validateBrief(site.brief,false),copyValid:validEditableCopy(site.copy),frameLength:(await visitor.locator('iframe').getAttribute('srcdoc'))?.length||0});}
+    }
     console.log(await page.evaluate(()=>{const s=window.Alpine&&Alpine.$data(document.body);return {status:s?.status,publishStatus:s?.publishStatus,errors:document.querySelectorAll('.field-error:not(:empty)').length};}).catch(()=>({})));
     throw error;
 } finally {
