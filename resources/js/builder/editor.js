@@ -25,10 +25,12 @@ import {
 import { renderLanding } from "./renderer.js";
 import { conversation } from './conversation.js';
 import { publishing } from './publishing.js';
+import { revisions, sanitizeConversation } from './revisions.js';
 export default function websiteBuilder() {
     return {
         ...conversation,
         ...publishing,
+        ...revisions,
         brief: emptyBrief(),
         copy: null,
         autoHeadline: true,
@@ -67,6 +69,7 @@ export default function websiteBuilder() {
                         this.copy = restored.copy;
                         this.source = restored.source;
                         this.autoHeadline = restored.autoHeadline;
+                        this.conversationMessages = restored.conversation;
                         this.storageStatus =
                             "Draft dipulihkan dari perangkat ini.";
                     } catch (error) {
@@ -162,6 +165,7 @@ export default function websiteBuilder() {
                         copy: this.copy,
                         source: this.source,
                         autoHeadline: this.autoHeadline,
+                        conversation: sanitizeConversation(this.conversationMessages),
                     }),
                 );
                 this.storageStatus =
@@ -519,12 +523,15 @@ export default function websiteBuilder() {
         },
         openOrder() {
             this.returnFocus = document.activeElement;
+            this.resumePreview = this.previewOpen;
+            if (this.resumePreview) this.closePreview();
             this.orderOpen = true;
             this.$nextTick(() => this.$refs.closeOrder.focus());
         },
         closeOrder() {
             this.orderOpen = false;
-            this.returnFocus?.focus();
+            if (this.resumePreview) { this.resumePreview=false; this.openPreview(); }
+            else this.returnFocus?.focus();
         },
         trapDialog(event) {
             const all = [

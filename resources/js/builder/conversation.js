@@ -7,13 +7,15 @@ export const conversation = {
     showWebsite: false, editorOpen: false, listening: false, voiceStatus: '',
     conversationInit() {
         this.showWebsite = !!this.copy;
-        this.say(this.copy ? 'Website sebelumnya sudah dipulihkan. Edit detailnya atau pilih Hosting gratis untuk menerbitkan.' : 'Ceritakan usahamu atau lampirkan MD. Website akan langsung dibuat. Setelah hasilnya terlihat, kamu bisa mengedit, mengunduh, atau memilih Hosting gratis.');
+        if (!this.conversationMessages.length) this.say(this.copy ? `Kita lanjutkan website ${this.brief.name}. Draft yang tersimpan sudah siap dibuka. Kamu bisa langsung minta revisi lewat chat, misalnya “ubah judul jadi …” atau “buat tampilannya terang”.` : 'Halo! Mau bikin website untuk usaha apa? Ceritakan idemu atau lampirkan MD. Nanti draftnya langsung muncul di percakapan ini.');
+        this.scrollConversation();
         this.dictation = speechInput({ result: text => { this.chatText = text; }, state: active => { this.listening = active; }, error: text => { this.voiceStatus = text; } });
     },
     say(text, role = 'assistant') {
         this.conversationMessages.push({ id: crypto.randomUUID(), role, text });
-        if (this.conversationMessages.length > 60) this.conversationMessages.shift();
-        this.$nextTick(() => this.$refs.conversationEnd?.scrollIntoView({ block:'nearest', behavior:'smooth' }));
+        if (this.conversationMessages.length > 40) this.conversationMessages.shift();
+        this.save();
+        this.scrollConversation();
     },
     toggleVoice() {
         this.voiceStatus = '';
@@ -40,13 +42,19 @@ export const conversation = {
         try { checkDocument(source); } catch (error) { this.status = error.message; return; }
         this.status = '';
         this.say([text, this.attachmentName ? `Lampiran: ${this.attachmentName}` : ''].filter(Boolean).join('\n'), 'user');
-        const theme = text.match(/^(?:tolong |ubah |ganti |pakai |jadi |warna |tema |tampilan )*(gelap|terang|dark|light)[.!]?$/i);
-        const preset = text.match(/^(?:tolong |ubah |ganti |pakai |jadi |desain )*(hangat|rapi)[.!]?$/i);
-        if (this.showWebsite && !this.attachmentText && (theme || preset)) {
-            if (theme) this.brief.theme = /gelap|dark/i.test(theme[1]) ? 'dark' : 'light';
-            if (preset) this.brief.preset = /rapi/i.test(preset[1]) ? 'clean' : 'warm';
+        if (this.showWebsite && !this.attachmentText) {
             this.chatText = '';
-            this.say('Tampilannya sudah diubah. Pilih Perbarui website online jika ingin menerapkan perubahan ke tautan publik.');
+            await this.reviseWithChat(text);
+            return;
+        }
+        if (!this.attachmentText && /^(halo|hai|hi|hello|pagi|siang|sore|malam)[!.\s]*$/i.test(text)) {
+            this.chatText = '';
+            this.say('Halo! Ceritakan nama usaha dan apa yang kamu tawarkan. Kalau sudah punya brief, lampirkan MD-nya. Aku bantu jadikan draft website.');
+            return;
+        }
+        if (!this.attachmentText && /^(apa (itu|yang bisa)|bagaimana (cara|mulai)|gimana (cara|mulai)|bisa apa|berapa (biaya|harga)|cara (pakai|mulai)|ada pertanyaan)/i.test(text)) {
+            this.chatText='';
+            this.say('Aku bantu membuat dan merevisi website usaha di KlikWeb. Kirim nama usaha dan ceritanya, atau lampirkan MD. Draft langsung muncul di chat dan bisa diterbitkan gratis. Untuk harga jasa khusus, hubungi tim lewat tombol WhatsApp di atas.');
             return;
         }
         try {
@@ -72,6 +80,7 @@ export const conversation = {
             this.source = kind;
             this.errors = {};
             this.showWebsite = true;
+            this.revision++;
             this.editorOpen = false;
             this.refreshPreview();
             this.save();
@@ -80,7 +89,7 @@ export const conversation = {
             this.removeAttachment();
             this.discardImport();
             this.say(kind === 'ai' ? 'Website dari cerita kamu sudah siap. Periksa hasilnya, lalu pilih Hosting gratis untuk membagikan tautan.' : 'Website sudah dibuat dari informasi kamu. Periksa hasilnya, lalu pilih Hosting gratis. Detail dapat diubah kapan saja.');
-            this.$nextTick(() => { if (window.innerWidth < 900) this.$refs.websiteResult?.scrollIntoView({block:'start', behavior:'smooth'}); });
+            this.scrollConversation();
         } catch (error) { this.importResult = null; this.status = error.message; }
     },
     buildFromConversation() {
@@ -97,6 +106,9 @@ export const conversation = {
         this.removeAttachment();
         this.showWebsite = false;
         this.editorOpen = false;
+        this.previewOpen = false;
+        this.$refs.previewDialog?.close();
+        this.revision = 1;
         this.conversationMessages = [];
         this.say('Kirim cerita atau MD baru. Website akan langsung dibuat.');
     },

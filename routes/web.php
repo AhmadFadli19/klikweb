@@ -49,6 +49,8 @@ Route::post('/api/website-briefs/import', [WebsiteBuilderController::class, 'imp
     ->middleware(LimitWebsiteDrafts::class)->name('builder.import');
 Route::post('/api/website-drafts', [WebsiteBuilderController::class, 'store'])
     ->middleware(LimitWebsiteDrafts::class)->name('builder.store');
+Route::post('/api/website-revisions', [WebsiteBuilderController::class, 'revise'])
+    ->middleware(LimitWebsiteDrafts::class)->name('builder.revise');
 
 Route::get('/portfolios', [PortfolioFrontendController::class, 'index'])->name('portfolio.index');
 Route::get('/portofolio-all', [PortfolioFrontendController::class, 'index']);

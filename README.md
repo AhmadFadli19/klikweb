@@ -2,6 +2,8 @@
 
 Website jasa KlikWeb dan fitur **Buat Website**: cerita usaha/MD/dikte → website langsung muncul → edit opsional → **Hosting gratis** atau unduh HTML. Publikasi memakai `/s/kode-unik`. Stack: Laravel, Blade, Alpine.js, Tailwind CSS, Vite.
 
+Studio terbaru memakai percakapan satu kolom: draft tampil sebagai kartu, preview dibuka terpisah, dan revisi lewat chat mempertahankan data website sebelumnya. Riwayat dan draft tersimpan di browser yang sama.
+
 Publikasi menyimpan data website di storage privat server dan menyediakan tautan publik. Domain sendiri belum otomatis. Generasi AI memerlukan konfigurasi server; alur panduan dan template dapat digunakan tanpa key. Penerapan kode di hosting tetap memerlukan pembaruan release.
 
 - [Cara pakai dan arsitektur](docs/klikweb-builder.md)

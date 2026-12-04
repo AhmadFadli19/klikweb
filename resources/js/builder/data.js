@@ -2,6 +2,11 @@ export const SCHEMA_VERSION = 1;
 export const STORAGE_KEY = "klikweb.website-draft.v1";
 export const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 export const clone = (value) => JSON.parse(JSON.stringify(value));
+export function sanitizeConversation(entries) {
+    if (!Array.isArray(entries)) return [];
+    return entries.filter(entry => entry && ['user','assistant'].includes(entry.role) && typeof entry.text === 'string')
+        .slice(-40).map(entry => ({id: typeof entry.id === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(entry.id) ? entry.id : crypto.randomUUID(), role:entry.role, text: entry.text.length > 4000 ? entry.text.slice(0,3900) + '\n… (pesan panjang tidak disimpan penuh)' : entry.text}));
+}
 export const newItem = () => ({
     id: `item-${globalThis.crypto.randomUUID()}`,
     name: "",
@@ -285,7 +290,6 @@ export function restoreEnvelope(raw, now = Date.now()) {
         Object.entries(limits).some(([k, max]) => !text(s.brief[k], max)) ||
         !["product", "service"].includes(s.brief.type) ||
         !["order", "consult"].includes(s.brief.goal) ||
-        s.brief.items.length < 1 ||
         new Set(s.brief.items.map((i) => i?.id)).size !==
             s.brief.items.length ||
         s.brief.items.some(
@@ -348,6 +352,7 @@ export function restoreEnvelope(raw, now = Date.now()) {
         copy: s.copy,
         source: s.source,
         autoHeadline: s.autoHeadline ?? s.copy?.hero.headline === s.brief.name,
+        conversation: sanitizeConversation(s.conversation),
     };
 }
 export const rupiah = (value) =>

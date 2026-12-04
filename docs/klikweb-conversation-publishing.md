@@ -1,5 +1,17 @@
 # Builder percakapan dan publikasi gratis
 
+## Studio chat terbaru (chat-v3)
+
+Halaman `/buat-website` kini berupa satu percakapan dengan composer di bawah. Hasil website muncul sebagai kartu draft; Lihat draft membuka preview terpisah. Tampilan dua kolom yang selalu terbuka tidak lagi digunakan. Draft lama dipertahankan dan ditampilkan sebagai kartu, tanpa menghapus pilihan warna pengguna. Respons halaman memakai header no-store untuk mengurangi tampilan usang setelah deployment.
+
+Pesan lanjutan tanpa lampiran merevisi website saat ini, bukan membuat usaha baru. Revisi judul/nama/deskripsi/harga/kontak dan tema yang eksplisit diproses langsung; permintaan lebih bebas memakai POST `/api/website-revisions` dengan draft saat ini dan maksimal enam pesan konteks. AI mengembalikan operasi perubahan terstruktur, bukan HTML. Field, ID produk, panjang teks, nama baru, nomor, dan nominal harga diperiksa. Jika permintaan gagal, draft sebelumnya tetap ada. Publikasi tetap memerlukan klik pengguna dan memperbarui URL yang sama.
+
+Riwayat maksimal 40 pesan disimpan bersama draft di browser selama tujuh hari. Teks sangat panjang disimpan sebagian dengan penanda yang jelas; dokumen asli tetap dibaca lengkap saat dikirim dan tidak disimpan sebagai lampiran di riwayat. Riwayat lama yang belum tersedia mendapat pesan pengantar baru tanpa menghapus draft. Belum ada akun atau sinkronisasi antarperangkat.
+
+Pemeriksaan studio: 52 tes PHP dan 25 tes JavaScript lolos. `npm run test:chat` mencakup chat → MD → kartu draft → revisi nama/judul/harga → konteks AI simulasi → kegagalan mempertahankan draft → pemulihan riwayat → preview/bantuan → hosting/update/revoke → dialog pesanan → layar desktop/HP. Pemeriksaan browser memakai server lokal dengan cache array agar kuota percobaan sebelumnya tidak mengganggu; pengujian PHP tetap memeriksa layanan secara terpisah.
+
+Perintah pengujian browser menerima `PLAYWRIGHT_MODULE`, `BROWSER_BIN`, dan `BUILDER_BASE_URL`, seperti tes browser lama. Jalur legacy `tests/browser/builder.mjs` mendokumentasikan UI formulir sebelumnya; gunakan tes chat untuk UI studio terbaru.
+
 Alur terbaru: kirim cerita/MD/dikte → website langsung muncul → Hosting gratis. Tidak ada langkah konfirmasi ekstraksi atau tanya-jawab wajib. Pengguna memeriksa hasil sebelum menerbitkan; formulir lengkap tersedia lewat Edit detail. Nama yang belum ada memakai placeholder yang diberitahukan, tanpa produk, harga, nomor, atau alamat rekaan.
 
 Dokumen berlabel seperti Laras Studio dan Rona Bakery dibaca langsung di browser tanpa request AI. Pembaca mengenali profil usaha, tabel katalog, katalog per heading produk, harga/satuan, isi paket, judul pembuka, jam operasional, dan ketentuan PO relatif H-1/H-3 sebagai teks. Dokumen lengkap tetap diperiksa batasnya. Cerita bebas memakai satu request AI untuk ekstraksi dengan anggaran keluaran maksimal 8192 token; tidak diikuti request AI kedua untuk copy. Jika AI gagal tetapi informasi lokal cukup, fallback template dijelaskan. Hasil terpotong tidak dipakai sebagai sukses.
