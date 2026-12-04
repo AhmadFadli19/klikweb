@@ -65,6 +65,7 @@ class SumopodBuilderTest extends TestCase
     public function test_unused_or_unsupported_po_dates_do_not_block_business_import(): void
     {
         $data = $this->brief();
+        $data['whatsapp'] = '';
         unset($data['items'][0]['id']);
         foreach ([false, true] as $enabled) {
             $data['po'] = ['enabled' => $enabled, 'deadline' => '2030-01-01', 'fulfillment' => '2030-01-02', 'method' => ''];
@@ -78,6 +79,7 @@ class SumopodBuilderTest extends TestCase
     public function test_explicit_source_dates_for_active_preorders_are_preserved(): void
     {
         $data = $this->brief();
+        $data['whatsapp'] = '';
         unset($data['items'][0]['id']);
         $data['po'] = ['enabled' => true, 'deadline' => '2026-12-10', 'fulfillment' => '2026-12-12', 'method' => 'Ambil sendiri'];
         Http::fake(['ai.sumopod.com/*' => Http::response($this->response($data))]);
