@@ -1856,6 +1856,25 @@ button:disabled {
 .artifact-top > span:first-child { display: flex; align-items: center; gap: 7px; }
 .artifact-top i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #2563eb; }
 .artifact-cover { width: 100%; text-align: left; display: flex; flex-direction: column; align-items: start; padding: 28px 30px; background: #faf7f0; color: #2f3328; cursor: pointer; border-bottom: 1px solid #e2e8f0; }
+.chat-builder .artifact-cover { padding: 17px 20px; }
+.chat-builder .artifact-cover strong { font-size: 23px; }
+.chat-builder .artifact-controls { padding-top: 12px; }
+.chat-builder .artifact-hint { padding-bottom: 10px; }
+.studio-long-message { font-size: 12px; }
+.studio-long-message summary { cursor: pointer; padding: 4px 0; }
+.studio-long-message p { margin-top: 12px; max-height: 300px; overflow: auto; }
+.studio-publications-dialog { margin: auto; width: min(580px,calc(100vw - 32px)); max-height: 85dvh; padding: 0; border: 1px solid #cbd5e1; border-radius: 14px; color: #0f172a; background: white; }
+.studio-publications-dialog::backdrop { background: #0f172a99; }
+.studio-publications-dialog > header { display: flex; gap: 20px; justify-content: space-between; padding: 22px; border-bottom: 1px solid #e2e8f0; }
+.studio-publications-dialog h2 { font-size: 18px; font-weight: 700; }
+.studio-publications-dialog header p { font-size: 12px; color: #64748b; margin-top: 8px; }
+.studio-publications-dialog .studio-dialog-close { flex-shrink: 0; }
+.studio-publications-list { padding: 0 22px 20px; }
+.studio-publications-list article { display: grid; gap: 8px; padding: 18px 0; border-bottom: 1px solid #e2e8f0; }
+.studio-publications-list article strong { font-size: 14px; }
+.studio-publications-list article a { color: #1d4ed8; font-size: 12px; overflow-wrap: anywhere; }
+.studio-publications-list article button { justify-self: start; font-size: 11px; }
+.studio-publications-list > p { padding-top: 16px; font-size: 12px; }
 .artifact-cover.preset-clean { background: #edf3f5; color: #142633; }
 .artifact-cover.theme-dark { background: #1c211b; color: #f4f0e6; }
 .artifact-cover.preset-clean.theme-dark { background: #111d27; color: #eef4f8; }

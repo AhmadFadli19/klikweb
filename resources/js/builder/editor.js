@@ -494,6 +494,7 @@ export default function websiteBuilder() {
             }
         },
         erase() {
+            if (!this.detachPublication()) return;
             this.resetConversation();
             clearTimeout(this.saveTimer);
             this.autoHeadline = true;

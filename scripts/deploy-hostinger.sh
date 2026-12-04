@@ -7,4 +7,4 @@ git merge --ff-only origin/main
 composer dump-autoload --optimize --no-interaction
 php artisan optimize:clear
 git log -1 --oneline
-printf '\nBuka: https://klikweb.blog/buat-website?studio=chat-v3\n'
+printf '\nBuka: https://klikweb.blog/buat-website?studio=chat-v4\n'

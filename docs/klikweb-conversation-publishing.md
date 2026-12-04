@@ -1,6 +1,10 @@
 # Builder percakapan dan publikasi gratis
 
-## Studio chat terbaru (chat-v3)
+## Studio chat terbaru (chat-v4)
+
+Perbaikan reset: Mulai ulang melepas publikasi aktif dari chat baru dan mengosongkan URL/status, tanpa menghapus website lama. Kemampuan kelola publikasi disimpan dalam daftar lokal Website saya. Pembuatan dari MD baru (termasuk tempel Markdown) membuat publikasi baru; revisi percakapan tetap memperbarui situs aktif yang sama. Website lama dapat dibuka dan dinonaktifkan dari Website saya. Dokumen/pesan panjang tampil ringkas dengan pilihan membuka isi, dan kartu draft diperkecil agar chat tetap terbaca.
+
+Regresi ini sudah diperiksa dengan 26 tes JavaScript serta browser: terbitkan situs A, mulai ulang, reload, tempel MD Laras, terbitkan situs B, pastikan URL berbeda dan A tidak berubah, lalu batalkan keduanya melalui kontrol masing-masing. Tidak ada penghapusan website otomatis saat reset.
 
 Halaman `/buat-website` kini berupa satu percakapan dengan composer di bawah. Hasil website muncul sebagai kartu draft; Lihat draft membuka preview terpisah. Tampilan dua kolom yang selalu terbuka tidak lagi digunakan. Draft lama dipertahankan dan ditampilkan sebagai kartu, tanpa menghapus pilihan warna pengguna. Respons halaman memakai header no-store untuk mengurangi tampilan usang setelah deployment.
 

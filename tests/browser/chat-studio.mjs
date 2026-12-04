@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -93,15 +93,37 @@ try {
         await page.screenshot({path:join(artifacts,`preview-${width}.png`)});
         await page.getByRole('button',{name:'Tutup preview',exact:true}).click();
     }
+    await page.getByRole('button',{name:'Mulai ulang percakapan',exact:true}).click();
+    await page.waitForFunction(()=>!Alpine.$data(document.body).copy&&!Alpine.$data(document.body).publishedUrl);
+    assert.equal((await visitor.goto(publicUrl)).status(),200);
+    await page.reload();await page.waitForFunction(()=>window.Alpine&&Alpine.$data(document.body).dictation);
+    assert.equal((await data()).url,'');
+    assert.equal(await page.locator('.studio-artifact').isVisible(),false);
+    const markdown=await readFile(new URL('../../docs/brief-uji-laras-studio.md',import.meta.url),'utf8');
+    await send(markdown);
+    await page.waitForFunction(()=>Alpine.$data(document.body).ready&&Alpine.$data(document.body).brief.name==='Laras Studio');
+    assert.equal(await page.getByRole('button',{name:'Perbarui website online',exact:true}).count(),0);
+    assert.equal(await page.locator('.studio-published').isVisible(),false);
+    assert.equal(await page.locator('.studio-long-message').count(),1);
+    await page.getByRole('button',{name:'Hosting gratis ↗',exact:true}).click();
+    await page.waitForFunction(()=>Alpine.$data(document.body).publishedUrl);
+    const secondUrl=(await data()).url;
+    assert.notEqual(secondUrl,publicUrl);
+    assert.equal((await visitor.goto(publicUrl)).status(),200);
     await page.getByRole('button',{name:'Batalkan publikasi',exact:true}).click();
     await page.waitForFunction(()=>!Alpine.$data(document.body).publishedUrl);
+    assert.equal((await visitor.goto(secondUrl)).status(),404);
+    await page.getByRole('button',{name:'Website saya',exact:true}).click();
+    await page.getByRole('button',{name:'Batalkan publikasi Laras Baru',exact:true}).click();
+    await page.waitForFunction(()=>Alpine.$data(document.body).savedPublications.length===0);
     assert.equal((await visitor.goto(publicUrl)).status(),404);
+    await page.getByRole('button',{name:'Tutup website saya',exact:true}).click();
     assert.deepEqual(errors,[]);
-    console.log('PASS chat greeting → MD → artifact → title/name/price revisions → contextual AI revision → failure preserves draft → history reload → preview/help → publish/update/revoke → order dialog → desktop/mobile.');
+    console.log('PASS chat/revisions/history/preview/hosting; new chat + pasted MD creates a separate URL and preserves previous site; both sites revoke through their own controls; desktop/mobile.');
 } catch(error) {
     console.log(await page.evaluate(()=>{const s=window.Alpine&&Alpine.$data(document.body);return {status:s?.status,publishStatus:s?.publishStatus,errors:document.querySelectorAll('.field-error:not(:empty)').length};}).catch(()=>({})));
     throw error;
 } finally {
-    await page.evaluate(async()=>{const state=window.Alpine&&Alpine.$data(document.body);if(state?.publication)await fetch(`${state.options.publishEndpoint}/${state.publication.id}`,{method:'DELETE',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':state.options.csrf},body:JSON.stringify({edit_token:state.publication.edit_token})});}).catch(()=>{});
+    await page.evaluate(async()=>{const state=window.Alpine&&Alpine.$data(document.body);const sites=state?.savedPublications||[];for(const site of sites)await fetch(`${state.options.publishEndpoint}/${site.id}`,{method:'DELETE',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':state.options.csrf},body:JSON.stringify({edit_token:site.edit_token})});}).catch(()=>{});
     await browser.close();
 }

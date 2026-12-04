@@ -42,7 +42,9 @@ export const conversation = {
         try { checkDocument(source); } catch (error) { this.status = error.message; return; }
         this.status = '';
         this.say([text, this.attachmentName ? `Lampiran: ${this.attachmentName}` : ''].filter(Boolean).join('\n'), 'user');
-        if (this.showWebsite && !this.attachmentText) {
+        const labelled = readDirectDocument(source);
+        const pastedBrief = labelled.patch.name && labelled.patch.description && (/^#{1,6}\s/m.test(source) || /^nama usaha\s*:/im.test(source));
+        if (this.showWebsite && !this.attachmentText && !pastedBrief) {
             this.chatText = '';
             await this.reviseWithChat(text);
             return;
@@ -58,7 +60,7 @@ export const conversation = {
             return;
         }
         try {
-            const local = readDirectDocument(source);
+            const local = labelled;
             let patch = local.patch;
             let kind = 'template';
             const notices = [];
@@ -74,6 +76,7 @@ export const conversation = {
             if (!patch.description && source.length <= 1500) patch.description = source;
             if (!patch.description && !patch.name) throw new Error('Cerita belum dapat dipahami. Gunakan heading Nama usaha dan Deskripsi usaha, atau ringkas ceritamu. File asli tetap ada.');
             const result = makeImmediateDraft(patch, local.hints);
+            if (!this.detachPublication()) return;
             this.brief = result.brief;
             this.copy = result.copy;
             this.autoHeadline = result.autoHeadline;
