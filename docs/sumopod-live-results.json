@@ -1,0 +1,60 @@
+{
+    "tested_at": "2026-12-04T15:02:56+07:00",
+    "provider": "sumopod",
+    "tests": [
+        {
+            "task": "website_draft",
+            "requested_model": "gemini/gemini-3.8-flash",
+            "passed": true,
+            "seconds": 6.33,
+            "schema_version": 1,
+            "item_count": 1
+        },
+        {
+            "task": "markdown_import",
+            "requested_model": "gemini/gemini-3.5-flash-lite",
+            "passed": true,
+            "seconds": 1.12,
+            "facts_checked": [
+                "business_name",
+                "integer_price",
+                "dark_theme"
+            ]
+        }
+    ],
+    "responses": [
+        {
+            "http_status": 200,
+            "model": "gemini/gemini-3.8-flash",
+            "finish_reason": "stop",
+            "usage": {
+                "completion_tokens": 789,
+                "prompt_tokens": 222,
+                "total_tokens": 1011,
+                "completion_tokens_details": {
+                    "reasoning_tokens": 691,
+                    "text_tokens": 98
+                },
+                "prompt_tokens_details": {
+                    "text_tokens": 222
+                }
+            }
+        },
+        {
+            "http_status": 200,
+            "model": "gemini/gemini-3.5-flash-lite",
+            "finish_reason": "stop",
+            "usage": {
+                "completion_tokens": 95,
+                "prompt_tokens": 308,
+                "total_tokens": 403,
+                "completion_tokens_details": {
+                    "text_tokens": 95
+                },
+                "prompt_tokens_details": {
+                    "text_tokens": 308
+                }
+            }
+        }
+    ]
+}

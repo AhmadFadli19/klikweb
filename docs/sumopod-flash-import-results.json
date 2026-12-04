@@ -1,0 +1,36 @@
+{
+    "tested_at": "2026-12-04T15:22:44+07:00",
+    "provider": "sumopod",
+    "tests": [
+        {
+            "task": "markdown_import",
+            "requested_model": "gemini/gemini-3.8-flash",
+            "passed": true,
+            "seconds": 4.34,
+            "facts_checked": [
+                "business_name",
+                "integer_price",
+                "dark_theme"
+            ]
+        }
+    ],
+    "responses": [
+        {
+            "http_status": 200,
+            "model": "gemini/gemini-3.8-flash",
+            "finish_reason": "stop",
+            "usage": {
+                "completion_tokens": 541,
+                "prompt_tokens": 308,
+                "total_tokens": 849,
+                "completion_tokens_details": {
+                    "reasoning_tokens": 446,
+                    "text_tokens": 95
+                },
+                "prompt_tokens_details": {
+                    "text_tokens": 308
+                }
+            }
+        }
+    ]
+}

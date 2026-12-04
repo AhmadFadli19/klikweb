@@ -49,6 +49,7 @@
                     <span class="inline-block text-xs font-bold tracking-wider uppercase text-[#2563EB] bg-[#EFF6FF] px-3.5 py-1.5 rounded-full border border-[#BFDBFE]">
                         {{ $portfolio->category }}
                     </span>
+                    @if($portfolio->project_label)<p class="text-sm text-[#2563EB] font-semibold">{{ $portfolio->project_label }}</p>@endif
                     <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] leading-tight">
                         {{ $portfolio->title }}
                     </h1>
@@ -61,7 +62,7 @@
                     <div class="pt-4 flex flex-wrap gap-4 items-center">
                         @if(!empty($portfolio->url) && trim($portfolio->url) !== '')
                             <a href="{{ $portfolio->url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#2563EB] hover:bg-[#3B82F6] text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg shadow-[#2563EB]/25 hover:shadow-xl transition-all duration-300">
-                                <span>Kunjungi Website Live</span>
+                                <span>Lihat Website</span>
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                 </svg>

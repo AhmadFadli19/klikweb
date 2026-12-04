@@ -30,6 +30,12 @@ Route::get('/', function () {
     return view('welcome', compact('portfolios', 'settings'));
 })->name('home');
 
+Route::get('/buat-website', [\App\Http\Controllers\WebsiteBuilderController::class, 'index'])->name('builder.index');
+Route::post('/api/website-briefs/import', [\App\Http\Controllers\WebsiteBuilderController::class, 'import'])
+    ->middleware(\App\Http\Middleware\LimitWebsiteDrafts::class)->name('builder.import');
+Route::post('/api/website-drafts', [\App\Http\Controllers\WebsiteBuilderController::class, 'store'])
+    ->middleware(\App\Http\Middleware\LimitWebsiteDrafts::class)->name('builder.store');
+
 Route::get('/portfolios', [PortfolioFrontendController::class, 'index'])->name('portfolio.index');
 Route::get('/portofolio-all', [PortfolioFrontendController::class, 'index']);
 Route::get('/portfolio/{slug}', [PortfolioFrontendController::class, 'show'])->name('portfolio.show');
@@ -39,7 +45,6 @@ Route::get('/api/portfolios/search', [PortfolioFrontendController::class, 'apiSe
 
 // AI Chatbot API Endpoints
 Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
-Route::post('/api/chat/', [ChatbotController::class, 'reply']);
 
 /*
 |--------------------------------------------------------------------------
@@ -62,6 +67,8 @@ Route::get('/sitemap.xml', function () {
     $xml .= '<url><loc>' . $baseUrl . '/#process</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#solutions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
     $xml .= '<url><loc>' . $baseUrl . '/#faq</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+
+    $xml .= '<url><loc>' . $baseUrl . '/buat-website</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
 
     // Portfolio Sub-pages
     foreach ($portfolios as $p) {

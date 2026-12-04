@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "typed business name updates brand, headline and footer before generation",
+    "four layout/theme combinations visibly change the palette with WCAG text contrast",
+    "automatic title, manual override, persisted color and offline dark HTML",
+    "complete Markdown upload is reviewed before replacing form fields",
+    "AI mock receives the full document; failure preserves document and form",
+    "oversized documents are rejected intact, mobile layout has no overflow or script errors"
+  ],
+  "errors": []
+}

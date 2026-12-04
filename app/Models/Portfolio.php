@@ -31,6 +31,16 @@ class Portfolio extends Model
         'order' => 'integer',
     ];
 
+    public function getProjectLabelAttribute(): ?string
+    {
+        return match (parse_url($this->url ?? '', PHP_URL_HOST)) {
+            'contohbeska.vercel.app' => 'Demo website',
+            'amplawfirm.vercel.app' => 'Contoh implementasi',
+            'foundlyupnvj.vercel.app' => 'Proyek akademik',
+            default => null,
+        };
+    }
+
     /**
      * Get cover image URL with fallback to public asset
      */
@@ -47,14 +57,14 @@ class Portfolio extends Model
         $urls = [];
 
         // Always include main cover image first if present
-        if (!empty($this->image)) {
+        if (! empty($this->image)) {
             $urls[] = $this->getImageUrlAttribute();
         }
 
         if (is_array($this->gallery) && count($this->gallery) > 0) {
             foreach ($this->gallery as $img) {
                 $resolved = $this->resolveImageUrl($img);
-                if (!in_array($resolved, $urls)) {
+                if (! in_array($resolved, $urls)) {
                     $urls[] = $resolved;
                 }
             }
@@ -62,7 +72,7 @@ class Portfolio extends Model
 
         // Fallback to default image if empty
         if (count($urls) === 0) {
-            $urls[] = asset('images/compro/porto1.png');
+            $urls[] = asset('images/portfolio-preview-unavailable.svg');
         }
 
         return $urls;
@@ -74,7 +84,7 @@ class Portfolio extends Model
     protected function resolveImageUrl(?string $imagePath): string
     {
         if (empty($imagePath)) {
-            return asset('images/compro/porto1.png');
+            return asset('images/portfolio-preview-unavailable.svg');
         }
 
         if (Str::startsWith($imagePath, ['http://', 'https://'])) {
@@ -82,17 +92,17 @@ class Portfolio extends Model
         }
 
         if (Str::startsWith($imagePath, 'images/')) {
-            return asset($imagePath);
+            return is_file(public_path($imagePath)) ? asset($imagePath) : asset('images/portfolio-preview-unavailable.svg');
         }
 
-        if (file_exists(public_path('uploads/portfolios/' . basename($imagePath)))) {
-            return asset('uploads/portfolios/' . basename($imagePath));
+        if (file_exists(public_path('uploads/portfolios/'.basename($imagePath)))) {
+            return asset('uploads/portfolios/'.basename($imagePath));
         }
 
-        if (file_exists(public_path('storage/' . ltrim($imagePath, '/')))) {
-            return asset('storage/' . ltrim($imagePath, '/'));
+        if (file_exists(public_path('storage/'.ltrim($imagePath, '/')))) {
+            return asset('storage/'.ltrim($imagePath, '/'));
         }
 
-        return asset($imagePath);
+        return is_file(public_path($imagePath)) ? asset($imagePath) : asset('images/portfolio-preview-unavailable.svg');
     }
 }

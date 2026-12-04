@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "home, portfolio, detail and builder at 360px",
+    "home, portfolio, detail and builder at 768px",
+    "home, portfolio, detail and builder at 1440px",
+    "template catalog, WhatsApp number/message and keyboard close",
+    "edited prices update preview/export; draft restore; file:// works offline",
+    "generated draft at 360px",
+    "generated draft at 768px",
+    "generated draft at 1440px",
+    "Rapi service preset and consultation without a shopping cart",
+    "missing PO dates prevent draft creation",
+    "delete draft and corrupted storage recovery",
+    "mock AI success and timeout preserve the previous draft",
+    "script terminators remain inert in preview and exported HTML",
+    "builder remains usable when localStorage is denied",
+    "no JavaScript console exceptions"
+  ],
+  "errors": []
+}

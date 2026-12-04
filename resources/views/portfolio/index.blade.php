@@ -138,7 +138,8 @@
                                 </div>
 
                                 <div class="p-5">
-                                    <h3 class="font-bold text-[#0F172A] text-lg group-hover:text-[#2563EB] transition-colors line-clamp-1">
+                                    @if($item->project_label)<p class="text-sm text-[#2563EB] mb-2">{{ $item->project_label }}</p>@endif
+                                    <h3 class="font-bold text-[#0F172A] text-lg group-hover:text-[#2563EB] transition-colors">
                                         {{ $item->title }}
                                     </h3>
                                     @if($item->short_description)

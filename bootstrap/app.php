@@ -13,7 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->validateCsrfTokens(except: [
-            'api/*',
+            'api/chat',
+            'api/chat/',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

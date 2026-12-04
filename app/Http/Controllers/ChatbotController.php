@@ -26,8 +26,16 @@ class ChatbotController extends Controller
         $portfolios = Portfolio::select(['title', 'category', 'short_description', 'technologies', 'url', 'slug'])->get();
         $settings = SiteSetting::all()->pluck('value', 'key')->toArray();
 
-        $waNumber = $settings['whatsapp_number'] ?? '6281285244048';
-        $waLink = "https://wa.me/{$waNumber}?text=" . urlencode("Halo KlikWeb, saya ingin berkonsultasi dan berminat untuk membuat website bisnis profesional. Boleh minta informasi lengkapnya?");
+        $waNumber = preg_replace('/\D/', '', $settings['whatsapp_number'] ?? '6281285244048');
+        if (! preg_match('/^\d{8,15}$/D', $waNumber)) {
+            $waNumber = '6281285244048';
+        }
+        $waLink = "https://wa.me/{$waNumber}?text=".urlencode('Halo KlikWeb, saya ingin berkonsultasi dan berminat untuk membuat website bisnis profesional. Boleh minta informasi lengkapnya?');
+
+        // Pricing always follows the public consultation policy, even when AI is available.
+        if (preg_match('/harga|paket|biaya|bayar|murah|tarif/u', $lowerMsg)) {
+            return response()->json(['reply' => 'Biaya dan jadwal pengerjaan website disesuaikan dengan kebutuhan dan ruang lingkup. <a href="'.e($waLink).'" target="_blank" rel="noopener noreferrer">Hubungi tim KlikWeb untuk penawaran.</a>']);
+        }
 
         // 2. Local Smart Search Engine (Guarantees Instant Accurate Answer Even Without Gemini API)
         $localAnswer = $this->searchLocalKnowledge($lowerMsg, $knowledges, $portfolios, $waLink);
@@ -50,15 +58,15 @@ class ChatbotController extends Controller
         $context .= "• Instagram: @klikwebdev (https://www.instagram.com/klikwebdev)\n";
 
         $systemPrompt = "Kamu adalah Asisten Pintar AI KlikWeb (KlikWeb Dev) — Layanan Pembuatan Website Profesional.\n"
-            . "Jawablah pertanyaan pengguna dengan ramah, akurat, dan lengkap berdasarkan data berikut:\n\n"
-            . $context . "\n\n"
-            . "ATURAN JAWABAN:\n"
-            . "1. Gunakan Bahasa Indonesia yang ramah, sopan, dan jelas.\n"
-            . "2. Jika pertanyaan tentang alamat kantor, harga, portofolio, atau kontak, jawablah secara lengkap sesuai data di atas.\n"
-            . "3. Jika pertanyaan pengguna tidak ada dalam data di atas, jawablah secara sopan dan berikan tautan WhatsApp Admin: {$waLink}";
+            ."Jawablah pertanyaan pengguna dengan ramah, akurat, dan lengkap berdasarkan data berikut:\n\n"
+            .$context."\n\n"
+            ."ATURAN JAWABAN:\n"
+            ."1. Gunakan Bahasa Indonesia yang ramah, sopan, dan jelas.\n"
+            ."2. Jika pertanyaan tentang alamat kantor, harga, portofolio, atau kontak, jawablah secara lengkap sesuai data di atas.\n"
+            ."3. Jika pertanyaan pengguna tidak ada dalam data di atas, jawablah secara sopan dan berikan tautan WhatsApp Admin: {$waLink}";
 
         // If API key is provided, try calling Gemini API
-        if (!empty($apiKey) && !str_starts_with($apiKey, 'AQ.')) {
+        if (! empty($apiKey) && ! str_starts_with($apiKey, 'AQ.')) {
             try {
                 $response = Http::withHeaders([
                     'Content-Type' => 'application/json',
@@ -67,14 +75,14 @@ class ChatbotController extends Controller
                         [
                             'role' => 'user',
                             'parts' => [
-                                ['text' => $systemPrompt . "\n\nPertanyaan Pengunjung: " . $userMessage]
-                            ]
-                        ]
+                                ['text' => $systemPrompt."\n\nPertanyaan Pengunjung: ".$userMessage],
+                            ],
+                        ],
                     ],
                     'generationConfig' => [
                         'temperature' => 0.7,
                         'maxOutputTokens' => 500,
-                    ]
+                    ],
                 ]);
 
                 if ($response->successful()) {
@@ -82,12 +90,13 @@ class ChatbotController extends Controller
                     $replyText = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
 
                     if ($replyText) {
-                        $formattedReply = preg_replace('/\[([^\]]+)\]\(([^)]+)\)/', '<a href="$2" target="_blank" class="text-[#2563EB] font-bold underline">$1</a>', e($replyText));
+                        $formattedReply = e($replyText);
+
                         return response()->json(['reply' => nl2br($formattedReply)]);
                     }
                 }
             } catch (\Exception $e) {
-                Log::warning('Gemini API Error: ' . $e->getMessage());
+                Log::warning('Layanan chatbot Gemini tidak tersedia.');
             }
         }
 
@@ -102,29 +111,21 @@ class ChatbotController extends Controller
     {
         // Address Query
         if (str_contains($msg, 'alamat') || str_contains($msg, 'kantor') || str_contains($msg, 'lokasi') || str_contains($msg, 'dimana') || str_contains($msg, 'di mana')) {
-            return "📍 <strong>Alamat Kantor Resmi KlikWeb Dev:</strong><br>"
-                . "Jl. Kebon Bawang III No. 40, Kebon Bawang, Tanjung Priok, Jakarta Utara.<br><br>"
-                . "✉️ Email: <strong>klikweb26@gmail.com</strong><br>"
-                . "📱 WhatsApp: <a href='{$waLink}' target='_blank' class='text-[#2563EB] font-bold underline'>+62 812-8524-4048 (Chat WA)</a><br>"
-                . "📷 Instagram: <a href='https://www.instagram.com/klikwebdev?igsi=a2R4Zjg2djU5c3B0' target='_blank' class='text-[#2563EB] font-bold underline'>@klikwebdev</a>";
-        }
-
-        // Pricing / Packages Query
-        if (str_contains($msg, 'harga') || str_contains($msg, 'paket') || str_contains($msg, 'biaya') || str_contains($msg, 'bayar') || str_contains($msg, 'murah') || str_contains($msg, 'tarif')) {
-            return "💰 <strong>Pilihan Paket & Harga Pembuatan Website KlikWeb:</strong><br><br>"
-                . "1. <strong>Paket UMKM / Landing Page:</strong> Mulai Rp 1.500.000 (Desain 1 Halaman, Fast Loading, SSL, Domain & Hosting, WA CTA).<br>"
-                . "2. <strong>Paket Company Profile / Perusahaan:</strong> Mulai Rp 3.000.000 (Multi-halaman, CMS Admin Kelola Sendiri, SEO Tinggi, Portofolio).<br>"
-                . "3. <strong>Paket E-Commerce / Custom App:</strong> Mulai Rp 5.000.000+ (Toko Online, Payment Gateway, Katalog Produk, Admin CMS).<br><br>"
-                . "💬 Ingin penawaran khusus? <a href='{$waLink}' target='_blank' class='text-[#2563EB] font-bold underline'>Hubungi WhatsApp Admin</a> untuk diskusi gratis!";
+            return '📍 <strong>Alamat Kantor Resmi KlikWeb Dev:</strong><br>'
+                .'Jl. Kebon Bawang III No. 40, Kebon Bawang, Tanjung Priok, Jakarta Utara.<br><br>'
+                .'✉️ Email: <strong>klikweb26@gmail.com</strong><br>'
+                ."📱 WhatsApp: <a href='{$waLink}' target='_blank' rel='noopener noreferrer' class='text-[#2563EB] font-bold underline'>+62 812-8524-4048 (Chat WA)</a><br>"
+                ."📷 Instagram: <a href='https://www.instagram.com/klikwebdev?igsi=a2R4Zjg2djU5c3B0' target='_blank' rel='noopener noreferrer' class='text-[#2563EB] font-bold underline'>@klikwebdev</a>";
         }
 
         // Portfolios Query
         if (str_contains($msg, 'portofolio') || str_contains($msg, 'contoh') || str_contains($msg, 'karya') || str_contains($msg, 'hasil') || str_contains($msg, 'sampel')) {
-            $reply = "📁 <strong>Contoh Hasil Pengembangan Website KlikWeb:</strong><br><br>";
+            $reply = '📁 <strong>Contoh Hasil Pengembangan Website KlikWeb:</strong><br><br>';
             foreach ($portfolios as $p) {
-                $reply .= "• <strong>{$p->title}</strong> ({$p->category})<br>  {$p->short_description}<br>";
+                $reply .= '• <strong>'.e($p->title).'</strong> ('.e($p->category).')<br>  '.e($p->short_description).'<br>';
             }
-            $reply .= "<br>Silakan lihat galeri portofolio lengkap di bagian atas halaman website kami!";
+            $reply .= '<br>Silakan lihat galeri portofolio lengkap di bagian atas halaman website kami!';
+
             return $reply;
         }
 
@@ -137,13 +138,13 @@ class ChatbotController extends Controller
             $words = explode(' ', preg_replace('/[^\w\s]/', '', $msg));
             foreach ($words as $word) {
                 if (strlen($word) >= 4 && (str_contains($topicLower, $word) || str_contains($contentLower, $word))) {
-                    return "💡 <strong>" . e($k->topic) . "</strong><br><br>" . nl2br(e($k->content));
+                    return '💡 <strong>'.e($k->topic).'</strong><br><br>'.nl2br(e($k->content));
                 }
             }
         }
 
         // General Smart Fallback
-        return "Terima kasih telah bertanya di KlikWeb! 🚀<br><br>"
-            . "Untuk pertanyaan lebih spesifik atau berkonsultasi mengenai kebutuhan website bisnis Anda, silakan hubungi tim Admin kami via <a href='{$waLink}' target='_blank' class='text-[#2563EB] font-bold underline'>WhatsApp Admin (+62 812-8524-4048)</a>.";
+        return 'Terima kasih telah bertanya di KlikWeb! 🚀<br><br>'
+            ."Untuk pertanyaan lebih spesifik atau berkonsultasi mengenai kebutuhan website bisnis Anda, silakan hubungi tim Admin kami via <a href='{$waLink}' target='_blank' rel='noopener noreferrer' class='text-[#2563EB] font-bold underline'>WhatsApp Admin (+62 812-8524-4048)</a>.";
     }
 }
