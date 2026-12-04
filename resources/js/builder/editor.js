@@ -23,8 +23,12 @@ import {
     documentLabels,
 } from "./document.js";
 import { renderLanding } from "./renderer.js";
+import { conversation } from './conversation.js';
+import { publishing } from './publishing.js';
 export default function websiteBuilder() {
     return {
+        ...conversation,
+        ...publishing,
         brief: emptyBrief(),
         copy: null,
         autoHeadline: true,
@@ -131,8 +135,11 @@ export default function websiteBuilder() {
                 }
             };
             window.addEventListener("message", this.onMessage);
+            this.conversationInit();
+            this.publishingInit();
         },
         destroy() {
+            this.dictation?.stop();
             window.removeEventListener("message", this.onMessage);
             clearTimeout(this.saveTimer);
         },
@@ -482,6 +489,7 @@ export default function websiteBuilder() {
             }
         },
         erase() {
+            this.resetConversation();
             clearTimeout(this.saveTimer);
             this.autoHeadline = true;
             this.brief = emptyBrief();

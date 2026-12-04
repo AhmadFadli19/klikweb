@@ -37,5 +37,6 @@
     <main id="main-content">{{ $slot }}</main>
     <x-footer />
     <x-whatsapp-widget />
+    <x-support-chat />
 </body>
 </html>

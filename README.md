@@ -1,10 +1,11 @@
 # KlikWeb
 
-Website jasa KlikWeb dan fitur **Buat Website**: brief usaha → draft AI atau template → preview → edit → ekspor HTML mandiri. Stack: Laravel, Blade, Alpine.js, Tailwind CSS, Vite.
+Website jasa KlikWeb dan fitur **Buat Website**: cerita usaha/MD/dikte → tinjau informasi → draft AI atau template → preview → edit detail → ekspor HTML atau publikasi gratis `/s/kode-unik`. Stack: Laravel, Blade, Alpine.js, Tailwind CSS, Vite.
 
-Implementasi ini berjalan lokal. Hosting website pengguna dan publikasi produksi belum termasuk. Generasi AI memerlukan konfigurasi server; template dapat digunakan tanpa key.
+Publikasi menyimpan data website di storage privat server dan menyediakan tautan publik. Domain sendiri belum otomatis. Generasi AI memerlukan konfigurasi server; alur panduan dan template dapat digunakan tanpa key. Penerapan kode di hosting tetap memerlukan pembaruan release.
 
 - [Cara pakai dan arsitektur](docs/klikweb-builder.md)
+- [Builder percakapan, dikte, bantuan KlikWeb, dan publikasi gratis](docs/klikweb-conversation-publishing.md)
 - [Nama langsung, tema Terang/Gelap, dan impor Markdown/PRD](docs/klikweb-import.md)
 - [Google AI: hasil pemeriksaan Argon/Carbon dan auth](docs/klikweb-google.md)
 - [Sumopod: dua model dan hasil pengujian live](docs/klikweb-sumopod.md)

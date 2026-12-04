@@ -1,5 +1,7 @@
 # KlikWeb — Buat Website
 
+Catatan pembaruan: alur awal kini menggunakan satu kolom percakapan, dikte, bantuan KlikWeb, dan publikasi gratis. Lihat [panduan terbaru](klikweb-conversation-publishing.md). Rincian di bawah mendokumentasikan versi formulir sebelumnya; editor detail, validasi, dan renderer tetap digunakan.
+
 Status: implementasi lokal, 4 Desember 2026. Tidak ada publikasi produksi. Sumopod live sudah diuji dengan fixture kecil untuk generasi draft dan impor MD; lihat [hasil Sumopod](klikweb-sumopod.md). Mode template berfungsi tanpa AI.
 
 ## Cara mencoba

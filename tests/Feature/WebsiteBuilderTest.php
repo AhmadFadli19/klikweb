@@ -139,7 +139,7 @@ class WebsiteBuilderTest extends TestCase
     {
         config(['website-builder.key' => '']);
         $this->postJson('/api/website-drafts', $this->brief())->assertStatus(503)->assertJsonMissing(['source' => 'ai']);
-        $this->get('/buat-website')->assertOk()->assertSee('Generasi AI belum aktif');
+        $this->get('/buat-website')->assertOk()->assertSee('AI belum aktif di server ini');
         Http::assertNothingSent();
     }
 

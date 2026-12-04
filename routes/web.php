@@ -8,11 +8,17 @@ use App\Http\Controllers\Admin\SiteSettingController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\PortfolioFrontendController;
+use App\Http\Controllers\PublishedWebsiteController;
 use App\Http\Controllers\TeamFrontendController;
+use App\Http\Controllers\WebsiteBuilderController;
+use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\LimitWebsiteDrafts;
 use App\Models\Portfolio;
 use App\Models\SiteSetting;
-use Illuminate\Support\Facades\Route;
+use App\Models\TeamMember;
+use App\Services\ShowcaseCatalog;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,18 +31,24 @@ Route::get('/', function () {
         ->orderBy('created_at', 'desc')
         ->get();
 
-    $portfolios = app(\App\Services\ShowcaseCatalog::class)->forHomepage($portfolios);
+    $portfolios = app(ShowcaseCatalog::class)->forHomepage($portfolios);
 
     $settings = SiteSetting::all()->pluck('value', 'key')->toArray();
 
     return view('welcome', compact('portfolios', 'settings'));
 })->name('home');
 
-Route::get('/buat-website', [\App\Http\Controllers\WebsiteBuilderController::class, 'index'])->name('builder.index');
-Route::post('/api/website-briefs/import', [\App\Http\Controllers\WebsiteBuilderController::class, 'import'])
-    ->middleware(\App\Http\Middleware\LimitWebsiteDrafts::class)->name('builder.import');
-Route::post('/api/website-drafts', [\App\Http\Controllers\WebsiteBuilderController::class, 'store'])
-    ->middleware(\App\Http\Middleware\LimitWebsiteDrafts::class)->name('builder.store');
+Route::get('/buat-website', [WebsiteBuilderController::class, 'index'])->name('builder.index');
+Route::post('/api/published-sites', [PublishedWebsiteController::class, 'store'])
+    ->middleware(['throttle:10,1440', LimitWebsiteDrafts::class])->name('builder.publish');
+Route::delete('/api/published-sites/{id}', [PublishedWebsiteController::class, 'destroy'])
+    ->middleware('throttle:20,1')->where('id', '[0-9a-hjkmnp-tv-z]{26}')->name('builder.unpublish');
+Route::get('/s/{id}', [PublishedWebsiteController::class, 'show'])
+    ->where('id', '[0-9a-hjkmnp-tv-z]{26}')->name('published.show');
+Route::post('/api/website-briefs/import', [WebsiteBuilderController::class, 'import'])
+    ->middleware(LimitWebsiteDrafts::class)->name('builder.import');
+Route::post('/api/website-drafts', [WebsiteBuilderController::class, 'store'])
+    ->middleware(LimitWebsiteDrafts::class)->name('builder.store');
 
 Route::get('/portfolios', [PortfolioFrontendController::class, 'index'])->name('portfolio.index');
 Route::get('/portofolio-all', [PortfolioFrontendController::class, 'index']);
@@ -46,7 +58,7 @@ Route::get('/team/{slug}', [TeamFrontendController::class, 'show'])->name('team.
 Route::get('/api/portfolios/search', [PortfolioFrontendController::class, 'apiSearch'])->name('api.portfolios.search');
 
 // AI Chatbot API Endpoints
-Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
+Route::post('/api/chat', [ChatbotController::class, 'reply'])->middleware('throttle:20,1')->name('api.chat');
 
 /*
 |--------------------------------------------------------------------------
@@ -55,28 +67,28 @@ Route::post('/api/chat', [ChatbotController::class, 'reply'])->name('api.chat');
 */
 Route::get('/sitemap.xml', function () {
     $portfolios = Portfolio::orderBy('updated_at', 'desc')->get();
-    $teams = \App\Models\TeamMember::where('is_active', true)->get();
+    $teams = TeamMember::where('is_active', true)->get();
     $baseUrl = config('app.url', 'https://klikweb.blog');
 
     $xml = '<?xml version="1.0" encoding="UTF-8"?>';
     $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
 
     // Main Homepage & Catalog Sitelinks
-    $xml .= '<url><loc>' . $baseUrl . '</loc><changefreq>daily</changefreq><priority>1.0</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/portfolios</loc><changefreq>daily</changefreq><priority>0.95</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#portfolio</loc><changefreq>daily</changefreq><priority>0.9</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#pricing</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#process</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#solutions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-    $xml .= '<url><loc>' . $baseUrl . '/#faq</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'</loc><changefreq>daily</changefreq><priority>1.0</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/portfolios</loc><changefreq>daily</changefreq><priority>0.95</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/#portfolio</loc><changefreq>daily</changefreq><priority>0.9</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/#pricing</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/#process</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/#solutions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/#faq</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
 
-    $xml .= '<url><loc>' . $baseUrl . '/buat-website</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
+    $xml .= '<url><loc>'.$baseUrl.'/buat-website</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
 
     // Portfolio Sub-pages
     foreach ($portfolios as $p) {
         $xml .= '<url>';
-        $xml .= '<loc>' . $baseUrl . '/portfolio/' . e($p->slug) . '</loc>';
-        $xml .= '<lastmod>' . $p->updated_at->format('Y-m-d') . '</lastmod>';
+        $xml .= '<loc>'.$baseUrl.'/portfolio/'.e($p->slug).'</loc>';
+        $xml .= '<lastmod>'.$p->updated_at->format('Y-m-d').'</lastmod>';
         $xml .= '<changefreq>weekly</changefreq>';
         $xml .= '<priority>0.85</priority>';
         $xml .= '</url>';
@@ -85,8 +97,8 @@ Route::get('/sitemap.xml', function () {
     // Team Member Sub-pages
     foreach ($teams as $t) {
         $xml .= '<url>';
-        $xml .= '<loc>' . $baseUrl . '/team/' . e($t->slug) . '</loc>';
-        $xml .= '<lastmod>' . $t->updated_at->format('Y-m-d') . '</lastmod>';
+        $xml .= '<loc>'.$baseUrl.'/team/'.e($t->slug).'</loc>';
+        $xml .= '<lastmod>'.$t->updated_at->format('Y-m-d').'</lastmod>';
         $xml .= '<changefreq>weekly</changefreq>';
         $xml .= '<priority>0.8</priority>';
         $xml .= '</url>';
@@ -102,7 +114,7 @@ Route::get('/robots.txt', function () {
     $content = "User-agent: *\n";
     $content .= "Allow: /\n";
     $content .= "Disallow: /admin/\n\n";
-    $content .= "Sitemap: " . $baseUrl . "/sitemap.xml\n";
+    $content .= 'Sitemap: '.$baseUrl."/sitemap.xml\n";
 
     return Response::make($content, 200, ['Content-Type' => 'text/plain']);
 });
@@ -120,7 +132,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     /*
     | Protected Admin Routes (Requires Admin Middleware)
     */
-    Route::middleware([\App\Http\Middleware\AdminMiddleware::class])->group(function () {
+    Route::middleware([AdminMiddleware::class])->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard', [DashboardController::class, 'index']);
 
