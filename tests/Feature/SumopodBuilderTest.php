@@ -62,6 +62,29 @@ class SumopodBuilderTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_unused_or_unsupported_po_dates_do_not_block_business_import(): void
+    {
+        $data = $this->brief();
+        unset($data['items'][0]['id']);
+        foreach ([false, true] as $enabled) {
+            $data['po'] = ['enabled' => $enabled, 'deadline' => '2030-01-01', 'fulfillment' => '2030-01-02', 'method' => ''];
+            Http::fake(['ai.sumopod.com/*' => Http::response($this->response($data))]);
+            $this->postJson('/api/website-briefs/import', ['document' => 'Dapur Uji menjual Risol Rp5.000.'])
+                ->assertOk()->assertJsonPath('brief.name', 'Dapur Uji')
+                ->assertJsonPath('brief.po.enabled', false)->assertJsonPath('brief.po.deadline', '');
+        }
+    }
+
+    public function test_explicit_source_dates_for_active_preorders_are_preserved(): void
+    {
+        $data = $this->brief();
+        unset($data['items'][0]['id']);
+        $data['po'] = ['enabled' => true, 'deadline' => '2026-12-10', 'fulfillment' => '2026-12-12', 'method' => 'Ambil sendiri'];
+        Http::fake(['ai.sumopod.com/*' => Http::response($this->response($data))]);
+        $this->postJson('/api/website-briefs/import', ['document' => 'Dapur Uji menjual Risol Rp5.000. Pre-order sampai 2026-12-10, ambil 2026-12-12.'])
+            ->assertOk()->assertJsonPath('brief.po.enabled', true)->assertJsonPath('brief.po.deadline', '2026-12-10');
+    }
+
     public function test_truncated_responses_are_rejected_without_model_fallback(): void
     {
         Http::fake(['*' => Http::response($this->response($this->copy(), 'length'))]);

@@ -10,7 +10,7 @@ class WebsiteBriefImporter
 {
     public function __construct(private StructuredDocumentClient $client) {}
 
-    public function import(string $document): array
+    public function import(string $document, array &$notices = []): array
     {
         $text = fn ($max) => ['type' => 'string', 'maxLength' => $max];
         $object = fn ($fields) => ['type' => 'object', 'properties' => $fields, 'required' => array_keys($fields), 'additionalProperties' => false];
@@ -71,9 +71,21 @@ class WebsiteBriefImporter
                     }
                 }
             }
-            foreach (['deadline', 'fulfillment'] as $key) {
-                if ($brief['po'][$key] !== '' && ! str_contains($document, $brief['po'][$key])) {
-                    throw new GenerationException('Tanggal hasil pembacaan tidak ditemukan dalam dokumen. Gunakan tanggal YYYY-MM-DD atau isi di formulir.');
+            if (! $brief['po']['enabled']) {
+                $brief['po'] = ['enabled' => false, 'deadline' => '', 'fulfillment' => '', 'method' => ''];
+            } else {
+                foreach (['deadline', 'fulfillment'] as $key) {
+                    $date = $brief['po'][$key];
+                    $valid = preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $date, $parts)
+                        && checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])
+                        && str_contains($document, $date);
+                    if (! $valid) {
+                        $brief['po'][$key] = '';
+                    }
+                }
+                if ($brief['po']['deadline'] === '' && $brief['po']['fulfillment'] === '') {
+                    $brief['po'] = ['enabled' => false, 'deadline' => '', 'fulfillment' => '', 'method' => ''];
+                    $notices[] = 'Jadwal pre-order belum diterapkan karena tanggal pasti tidak ditemukan. Informasi usaha lainnya tetap bisa dipakai. Jadwal dapat diatur nanti melalui Edit detail.';
                 }
             }
 

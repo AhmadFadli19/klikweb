@@ -23,7 +23,10 @@ class WebsiteBuilderController extends Controller
     {
         $input = $request->validate(['document' => ['required', 'string', 'max:20000']]);
         try {
-            return response()->json(['brief' => $importer->import($input['document']), 'source' => 'ai'])->header('Cache-Control', 'no-store');
+            $notices = [];
+            $brief = $importer->import($input['document'], $notices);
+
+            return response()->json(['brief' => $brief, 'source' => 'ai', 'notices' => $notices])->header('Cache-Control', 'no-store');
         } catch (GenerationException $e) {
             return response()->json(['message' => $e->getMessage()], $e->status)->header('Cache-Control', 'no-store');
         }

@@ -294,6 +294,7 @@ export default function websiteBuilder() {
                             "Dokumen belum dapat dibaca. Formulir Anda tetap ada.",
                     );
                 this.stageImport(data.brief, "ai", [
+                    ...(Array.isArray(data.notices) ? data.notices.filter(notice => typeof notice === 'string') : []),
                     "Periksa nama, nomor, harga, dan jadwal dengan dokumen asli. Builder mendukung maksimal 8 item dan 3 tautan.",
                 ]);
             } catch (error) {
