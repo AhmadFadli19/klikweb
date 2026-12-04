@@ -38,6 +38,8 @@ Jangan jalankan `DatabaseSeeder` lama untuk menyiapkan fitur ini: ia berisi akun
 
 ## Pembaruan konten yang dapat direview
 
+Beranda kini selalu menyertakan Beskabean, AMP, dan Foundly dari katalog kode, termasuk jika database hosting belum diisi tiga karya tersebut. Record yang sudah ada tetap digunakan; halaman publik tidak menulis database. Karya lain tetap tersimpan dan tersedia di katalog portofolio. Pilihan karya pada hero, popup screenshot, dan tautan website asli tidak memerlukan konfigurasi AI. Untuk menambahkan record halaman detail/katalog dan memperbarui hero yang disimpan database, gunakan command di bawah.
+
 `php artisan klikweb:refresh-content` hanya mempratinjau rencana. `--apply` secara eksplisit memperbarui:
 
 - Tiga karya Beskabean, Alfian Mahendra & Partners, dan Foundly UPNVJ, featured pada urutan -30/-20/-10.

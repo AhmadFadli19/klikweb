@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+.kw-hero-showcase { min-width: 0; }
+.kw-showcase-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.kw-showcase-tabs button { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 100px; background: white; font-size: 12px; cursor: pointer; min-height: 44px; }
+.kw-showcase-tabs button.is-active { background: #2563eb; border-color: #2563eb; color: white; }
+.kw-showcase-note { color: #475569; font-size: 12px; margin-top: 18px; }
+.kw-work-preview, .kw-project-image { position: relative; width: 100%; cursor: zoom-in; text-align: left; }
+.kw-preview-hint { position: absolute; bottom: 14px; right: 14px; padding: 9px 13px; background: #0f172a; color: white; border-radius: 6px; font-size: 12px; box-shadow: 0 2px 8px #0002; }
+.kw-project-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.kw-project-actions button { cursor: pointer; }
+.kw-preview-dialog { margin: auto; width: min(1100px, 94vw); max-height: 92dvh; padding: 0; border: 1px solid #cbd5e1; border-radius: 16px; color: #0f172a; background: white; overflow-y: auto; box-shadow: 0 24px 80px #0004; }
+.kw-preview-dialog::backdrop { background: #0f172abf; }
+.kw-preview-header { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 24px; background: white; }
+.kw-preview-header h2 { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.kw-preview-close { min-width: 44px; height: 44px; border: 1px solid #cbd5e1; border-radius: 50%; cursor: pointer; }
+.kw-preview-scroll { background: #f1f5f9; max-height: 56dvh; overflow: auto; border-block: 1px solid #e2e8f0; }
+.kw-preview-scroll img { width: 100%; height: auto; }
+.kw-preview-footer { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.kw-preview-footer p { font-size: 14px; max-width: 600px; line-height: 1.7; }
+.kw-preview-footer small { display: block; color: #475569; margin-top: 8px; }
+.kw-preview-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.kw-preview-actions button { min-width: 44px; height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+body:has(.kw-preview-dialog[open]) { overflow: hidden; }
+
 html {
     scroll-behavior: smooth;
 }

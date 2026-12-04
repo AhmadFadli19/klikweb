@@ -25,6 +25,8 @@ Route::get('/', function () {
         ->orderBy('created_at', 'desc')
         ->get();
 
+    $portfolios = app(\App\Services\ShowcaseCatalog::class)->forHomepage($portfolios);
+
     $settings = SiteSetting::all()->pluck('value', 'key')->toArray();
 
     return view('welcome', compact('portfolios', 'settings'));

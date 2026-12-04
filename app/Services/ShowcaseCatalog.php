@@ -8,6 +8,19 @@ use RuntimeException;
 
 class ShowcaseCatalog
 {
+    /** Keep the supplied showcase visible even before a host syncs its content database. */
+    public function forHomepage($portfolios): \Illuminate\Support\Collection
+    {
+        $all = Portfolio::all();
+        $selected = collect($this->projects())->map(function ($project) use ($all) {
+            $existing = $all->first(fn ($p) => rtrim($p->url ?? '', '/') === rtrim($project['url'], '/') || $p->slug === $project['slug']);
+
+            return $existing ?? new Portfolio($project);
+        });
+
+        return $selected->concat($portfolios)->unique(fn ($p) => rtrim($p->url ?: $p->slug, '/'))->values();
+    }
+
     public function projects(): array
     {
         return [
