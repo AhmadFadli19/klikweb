@@ -1,4 +1,4 @@
-<section id="pricing" class="kw-section"><div class="kw-container"><div class="kw-section-heading"><div><p class="eyebrow-blue">03 / LAYANAN KHUSUS</p><h2>Butuh lebih?<br>Mari bangun bersama.</h2></div><p>Punya kebutuhan di luar landing page sederhana? Diskusikan ruang lingkup dan pengerjaannya bersama tim. Biaya disusun sesuai kebutuhan.</p></div><div class="kw-services" id="solutions">
+<section id="pricing" class="kw-section"><div class="kw-container"><div class="kw-section-heading"><div><p class="eyebrow-blue">03 / LAYANAN</p><h2>Jenis website yang<br>bisa kami kerjakan.</h2></div><p>Dari halaman usaha hingga website dengan beberapa halaman dan fitur khusus. Ruang lingkup serta biaya dibahas setelah kebutuhan Anda jelas.</p></div><div class="kw-services" id="solutions">
     @foreach([
         ['Starter', 'Untuk langkah digital pertama.', ['Landing page atau profil usaha', 'Struktur informasi dan kontak', 'Tampilan responsif']],
         ['Company Profile', 'Untuk cerita perusahaan yang lebih lengkap.', ['Profil, layanan, dan tim', 'Beberapa halaman sesuai kebutuhan', 'Pengelolaan konten sesuai kesepakatan']],

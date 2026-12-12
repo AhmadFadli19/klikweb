@@ -1037,8 +1037,8 @@ button:disabled {
     grid-template-columns: 1fr 1fr;
     gap: 56px;
     align-items: center;
-    padding-top: 78px;
-    padding-bottom: 64px;
+    padding-top: 56px;
+    padding-bottom: 56px;
 }
 .kw-hero h1 {
     font-size: clamp(38px, 4.4vw, 62px);
@@ -1061,35 +1061,13 @@ button:disabled {
     flex-wrap: wrap;
     margin-top: 30px;
 }
-.kw-hero-note {
-    font-size: 12px;
-    color: #475569;
-    margin-top: 14px;
-}
-.kw-hero-caption {
-    margin-top: 44px;
-    display: flex;
-    align-items: start;
-    gap: 18px;
-    font-size: 12px;
-    color: #475569;
-}
-.kw-hero-caption > span {
-    font-size: 11px;
-    color: #2563eb;
-    padding-top: 2px;
-}
-.kw-hero-caption strong {
-    font-weight: 550;
-    color: #334155;
-}
 .kw-hero-work {
     border: 1px solid #cbd5e1;
     border-radius: 12px;
     background: white;
-    box-shadow: 0 14px 36px #0f172a09;
+    box-shadow: 0 10px 28px #0f172a0a;
     overflow: hidden;
-    transform: rotate(-1deg);
+    transform: none;
 }
 .kw-work-browser {
     height: 40px;
@@ -1146,16 +1124,6 @@ button:disabled {
     min-width: 44px;
     display: grid;
     place-items: center;
-}
-.kw-hero-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    border-top: 1px solid #dce6f4;
-    padding-top: 22px;
-    padding-bottom: 22px;
-    font-size: 12px;
-    color: #475569;
 }
 .kw-section {
     padding: 80px 0;
@@ -1252,12 +1220,12 @@ button:disabled {
     border-top: 1px solid #e2e8f0;
 }
 .kw-builder-intro {
-    background: #eff6ff;
+    background: #f8fafc;
 }
 .kw-builder-intro-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 100px;
+    gap: 72px;
     align-items: center;
 }
 .kw-builder-intro-grid > div > p:not(.eyebrow-blue) {
@@ -1573,9 +1541,6 @@ button:disabled {
         font-size: 16px;
         margin-top: 20px;
     }
-    .kw-hero-caption {
-        display: none;
-    }
     .kw-hero-work {
         transform: none;
     }
@@ -1585,11 +1550,6 @@ button:disabled {
     .kw-hero-actions .kw-button {
         padding: 12px 16px;
         font-size: 13px;
-    }
-    .kw-hero-bottom {
-        flex-wrap: wrap;
-        gap: 10px 20px;
-        font-size: 11px;
     }
     .kw-section {
         padding: 52px 0;
