@@ -6,7 +6,7 @@
 @endphp
 <section class="kw-hero" id="home">
     <div class="kw-container kw-hero-grid">
-        <div class="kw-hero-copy"><p class="eyebrow-blue">KLIKWEB / WEBSITE UNTUK USAHA ANDA</p><h1>{{ $heroTitle }}</h1><p class="kw-hero-description">{{ $heroDescription }}</p><div class="kw-hero-actions"><a class="kw-button" href="{{ route('builder.index') }}">Coba Buat Website <span aria-hidden="true">↗</span></a><a class="kw-button secondary" href="#portfolio">Lihat Karya Kami</a></div><p class="kw-hero-note">Buat draft, sesuaikan isinya, lalu unduh HTML.</p><div class="kw-hero-caption"><span aria-hidden="true">01 —</span><p>Dua cara mulai.<br><strong>Satu tujuan: website yang pas untuk usaha Anda.</strong></p></div></div>
+        <div class="kw-hero-copy"><p class="eyebrow-blue">KLIKWEB / WEBSITE UNTUK USAHA ANDA</p><h1>{{ $heroTitle }}</h1><p class="kw-hero-description">{{ $heroDescription }}</p><div class="kw-hero-actions"><a class="kw-button" href="{{ route('home') }}#contact">Hubungi Kami <span aria-hidden="true">↗</span></a><a class="kw-button secondary" href="#portfolio">Lihat Karya Kami</a></div><p class="kw-hero-note">Ceritakan kebutuhanmu, lalu tim KlikWeb bantu memilih langkah berikutnya.</p><div class="kw-hero-caption"><span aria-hidden="true">01 —</span><p>Dua cara mulai.<br><strong>Satu tujuan: website yang pas untuk usaha Anda.</strong></p></div></div>
         <div class="kw-hero-showcase">
             <div class="kw-showcase-tabs" role="group" aria-label="Pilih karya untuk dilihat">
                 @foreach(['Beskabean', 'AMP Law Firm', 'Foundly'] as $name)

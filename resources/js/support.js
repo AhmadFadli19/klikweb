@@ -3,7 +3,7 @@ export default function klikwebHelp() {
         open: false, input: '', pending: false,
         options: {},
         init() { this.options = JSON.parse(this.$el.dataset.options); },
-        messages: [{role:'assistant', text:'Halo! Aku bantu pertanyaan seputar KlikWeb. Mau tahu cara mulai, publikasi gratis, atau konsultasi?'}],
+        messages: [{role:'assistant', text:'Halo! Aku bantu pertanyaan seputar KlikWeb. Mau tahu layanan, proses pembuatan website, atau cara konsultasi?'}],
         async send(question = null) {
             const message = (question || this.input).trim();
             if (!message || message.length > 1000 || this.pending) return;

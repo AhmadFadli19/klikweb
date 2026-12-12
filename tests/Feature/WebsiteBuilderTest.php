@@ -313,6 +313,7 @@ class WebsiteBuilderTest extends TestCase
 
     public function test_chatbot_prices_follow_consultation_policy(): void
     {
+        config(['website-builder.key' => null]);
         $this->postJson('/api/chat', ['message' => 'Berapa harga paket website?'])->assertOk()->assertSee('disesuaikan')->assertDontSee('1.500.000');
         Http::assertNothingSent();
     }

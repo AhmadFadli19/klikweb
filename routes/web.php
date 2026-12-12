@@ -12,6 +12,7 @@ use App\Http\Controllers\PublishedWebsiteController;
 use App\Http\Controllers\TeamFrontendController;
 use App\Http\Controllers\WebsiteBuilderController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\HoldSelfService;
 use App\Http\Middleware\LimitWebsiteDrafts;
 use App\Models\Portfolio;
 use App\Models\SiteSetting;
@@ -38,19 +39,19 @@ Route::get('/', function () {
     return view('welcome', compact('portfolios', 'settings'));
 })->name('home');
 
-Route::get('/buat-website', [WebsiteBuilderController::class, 'index'])->name('builder.index');
+Route::get('/buat-website', [WebsiteBuilderController::class, 'index'])->middleware(HoldSelfService::class)->name('builder.index');
 Route::post('/api/published-sites', [PublishedWebsiteController::class, 'store'])
-    ->middleware(['throttle:10,1440', LimitWebsiteDrafts::class])->name('builder.publish');
+    ->middleware([HoldSelfService::class, 'throttle:10,1440', LimitWebsiteDrafts::class])->name('builder.publish');
 Route::delete('/api/published-sites/{id}', [PublishedWebsiteController::class, 'destroy'])
     ->middleware('throttle:20,1')->where('id', '[0-9a-hjkmnp-tv-z]{26}')->name('builder.unpublish');
 Route::get('/s/{id}', [PublishedWebsiteController::class, 'show'])
     ->where('id', '[0-9a-hjkmnp-tv-z]{26}')->name('published.show');
 Route::post('/api/website-briefs/import', [WebsiteBuilderController::class, 'import'])
-    ->middleware(LimitWebsiteDrafts::class)->name('builder.import');
+    ->middleware([HoldSelfService::class, LimitWebsiteDrafts::class])->name('builder.import');
 Route::post('/api/website-drafts', [WebsiteBuilderController::class, 'store'])
-    ->middleware(LimitWebsiteDrafts::class)->name('builder.store');
+    ->middleware([HoldSelfService::class, LimitWebsiteDrafts::class])->name('builder.store');
 Route::post('/api/website-revisions', [WebsiteBuilderController::class, 'revise'])
-    ->middleware(LimitWebsiteDrafts::class)->name('builder.revise');
+    ->middleware([HoldSelfService::class, LimitWebsiteDrafts::class])->name('builder.revise');
 
 Route::get('/portfolios', [PortfolioFrontendController::class, 'index'])->name('portfolio.index');
 Route::get('/portofolio-all', [PortfolioFrontendController::class, 'index']);
@@ -83,8 +84,9 @@ Route::get('/sitemap.xml', function () {
     $xml .= '<url><loc>'.$baseUrl.'/#process</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
     $xml .= '<url><loc>'.$baseUrl.'/#solutions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
     $xml .= '<url><loc>'.$baseUrl.'/#faq</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-
-    $xml .= '<url><loc>'.$baseUrl.'/buat-website</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
+    if (config('website-builder.self_service_enabled')) {
+        $xml .= '<url><loc>'.$baseUrl.'/buat-website</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
+    }
 
     // Portfolio Sub-pages
     foreach ($portfolios as $p) {

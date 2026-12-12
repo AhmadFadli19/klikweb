@@ -3,6 +3,7 @@
 $provider = env('WEBSITE_BUILDER_PROVIDER', 'gemini');
 
 return [
+    'self_service_enabled' => (bool) env('WEBSITE_SELF_SERVICE_ENABLED', false),
     'provider' => $provider,
     'key' => $provider === 'sumopod' ? env('SUMOPOD_API_KEY') : env('GEMINI_API_KEY'),
     'model' => env('WEBSITE_BUILDER_MODEL', $provider === 'sumopod' ? 'gemini/gemini-3.8-flash' : 'gemini-4-carbon'),

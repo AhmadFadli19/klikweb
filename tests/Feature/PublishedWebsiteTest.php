@@ -69,11 +69,12 @@ class PublishedWebsiteTest extends TestCase
 
     public function test_help_is_product_scoped_and_does_not_call_a_general_model(): void
     {
+        config(['website-builder.key' => null]);
         Http::preventStrayRequests();
         $this->postJson('/api/chat', ['message' => 'Siapa presiden Amerika?'])->assertOk()->assertSee('seputar KlikWeb');
-        $this->postJson('/api/chat', ['message' => 'Berapa harga bitcoin?'])->assertOk()->assertDontSee('disesuaikan');
+        $this->postJson('/api/chat', ['message' => 'Berapa harga bitcoin?'])->assertOk()->assertSee('seputar KlikWeb');
         $answer = $this->postJson('/api/chat', ['message' => 'Bagaimana hosting gratis KlikWeb?'])->assertOk()->json('reply');
-        $this->assertStringContainsString('klikweb.blog/s/kode-unik', $answer);
+        $this->assertStringContainsString('sedang dijeda', $answer);
         $this->postJson('/api/chat', ['message' => '<script>alert(1)</script>'])->assertOk()->assertDontSee('<script>', false);
     }
 
@@ -93,5 +94,27 @@ class PublishedWebsiteTest extends TestCase
             $this->postJson('/api/published-sites', $this->payload() + ['media' => ['logo' => $image]])->assertUnprocessable()->assertJsonValidationErrors('media.logo');
         }
         $this->postJson('/api/published-sites', $this->payload() + ['accent' => '#fff;background:red'])->assertUnprocessable()->assertJsonValidationErrors('accent');
+    }
+
+    public function test_self_service_can_be_held_while_existing_sites_and_chat_remain_available(): void
+    {
+        $site = $this->postJson('/api/published-sites', $this->payload())->assertOk()->json();
+        config(['website-builder.self_service_enabled' => false, 'website-builder.key' => null]);
+        $this->get('/buat-website')->assertRedirect('/#contact');
+        $this->postJson('/api/website-drafts', $this->payload())->assertStatus(503);
+        $this->postJson('/api/website-briefs/import', ['document' => 'test'])->assertStatus(503);
+        $this->postJson('/api/website-revisions', ['message' => 'test'])->assertStatus(503);
+        $this->postJson('/api/published-sites', $this->payload())->assertStatus(503);
+        $this->get('/s/'.$site['id'])->assertOk();
+        $this->postJson('/api/chat', ['message' => 'Bagaimana mulai?'])->assertOk()->assertSee('Hubungi Kami');
+        $this->deleteJson('/api/published-sites/'.$site['id'], ['edit_token' => $site['edit_token']])->assertOk();
+    }
+
+    public function test_scoped_chat_can_use_the_configured_ai_provider(): void
+    {
+        config(['website-builder.provider' => 'sumopod', 'website-builder.key' => 'test-key', 'website-builder.endpoint' => 'https://ai.sumopod.com/v1/chat/completions', 'website-builder.model' => 'gemini/gemini-3.8-flash']);
+        Http::fake(['ai.sumopod.com/*' => Http::response(['choices' => [['finish_reason' => 'stop', 'message' => ['content' => json_encode(['reply' => 'Hubungi tim KlikWeb melalui tombol Hubungi Kami untuk membahas website usaha Anda.'])]]]])]);
+        $this->postJson('/api/chat', ['message' => 'Bagaimana memulai website di KlikWeb?'])->assertOk()->assertSee('Hubungi tim KlikWeb');
+        Http::assertSentCount(1);
     }
 }
